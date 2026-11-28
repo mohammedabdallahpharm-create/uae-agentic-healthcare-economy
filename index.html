@@ -203,9 +203,13 @@ const POS={
  shjha:[1960,850],whi:[1770,360],eclaims:[1980,360],dubai_insurance:[1770,560],whi_network:[1980,560]
 };
 Object.entries(POS).forEach(([id,p])=>{if(N[id]){N[id].x=p[0];N[id].y=p[1];}});
-const visibleEdges=E.filter(e=>statusVisible(e)&&searchVisible(e));
-const nodeIds=new Set();visibleEdges.forEach(e=>{nodeIds.add(e.from);nodeIds.add(e.to)});
-Object.entries(N).forEach(([id,n])=>{if((n.name+" "+n.group+" "+n.description).toLowerCase().includes(query))nodeIds.add(id)});
+const regionalNodeIds=new Set(Object.values(coverage).flatMap(c=>c.entities));
+const federalNodeIds=new Set(["mohap","policy","ai_office","siemens","cbu","insurer_register","tpa_register","mohre","ehs"]);
+const allowedNodeIds=new Set([...regionalNodeIds,...federalNodeIds]);
+const visibleEdges=E.filter(e=>allowedNodeIds.has(e.from)&&allowedNodeIds.has(e.to)&&statusVisible(e)&&searchVisible(e));
+const nodeIds=new Set(federalNodeIds);
+visibleEdges.forEach(e=>{nodeIds.add(e.from);nodeIds.add(e.to)});
+Object.entries(N).forEach(([id,n])=>{if(allowedNodeIds.has(id)&&(n.name+" "+n.group+" "+n.description).toLowerCase().includes(query))nodeIds.add(id)});
 visibleEdges.forEach(e=>{const a=N[e.from],b=N[e.to];if(!a||!b)return;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,sx=a.x+ux*(a.r+3),sy=a.y+uy*(a.r+3),ex=b.x-ux*(b.r+9),ey=b.y-uy*(b.r+9),bend=(Number(e.id.slice(1))%2?0.09:-0.09),cx=(sx+ex)/2-uy*d*bend,cy=(sy+ey)/2+ux*d*bend;const color=COLORS[e.type]||COLORS.capability;const path=el("path",{d:`M${sx},${sy} Q${cx},${cy} ${ex},${ey}`,class:"edge",stroke:color,"marker-end":`url(#arr-${e.type})`,"stroke-dasharray":e.status==="announced_planned"||e.status==="hypothesis_unverified"||e.status==="secondary_corroboration"?"7 6":"none",opacity:selectedEdge&&selectedEdge!==e.id?".18":1,tabindex:0,role:"button","aria-label":e.label});path.addEventListener("click",()=>showEdge(e.id));path.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();showEdge(e.id)}});if(selectedEdge===e.id){const lx=(sx+ex)/2-uy*14,ly=(sy+ey)/2+ux*14;el("text",{x:lx,y:ly,class:"edge-label",opacity:1},svg,e.label)}});
 Object.entries(N).forEach(([id,n])=>{if(!nodeIds.has(id))return;const g=el("g",{class:"node"+(selectedNode===id?" selected":""),transform:`translate(${n.x} ${n.y})`,tabindex:0,role:"button","aria-label":n.name});const fill=selectedNode===id?"#246b59":"#143f37";el("circle",{r:n.r,fill,stroke:selectedNode===id?"#fff":"#638278","stroke-width":selectedNode===id?3:1.4},g);const fs=n.r>62?18:n.r>48?15:13;el("text",{y:-3,"font-size":fs,"font-weight":650},g,n.name);el("text",{y:17,class:"sub"},g,n.sub);g.addEventListener("click",()=>showNode(id));g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();showNode(id)}})});
 document.getElementById("count").textContent=visibleEdges.length+" relationships · "+nodeIds.size+" entities";
