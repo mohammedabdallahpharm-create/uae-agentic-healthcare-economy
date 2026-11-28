@@ -1,0 +1,945 @@
+{
+  "schema_version": "1.0.0",
+  "project": "UAE Agent-Orchestrated Healthcare Economy",
+  "registry_version": "0.3",
+  "baseline_date": "2026-11-28",
+  "last_reviewed": "2026-11-28",
+  "scope_note": "Phase 1 Abu Dhabi financing and claims infrastructure expansion. Distinguishes clinical HIE, payer-provider transaction exchange, regulatory claims rules, programme management and insurer ownership. Not a complete authorised-entity roster and does not imply agentic orchestration.",
+  "evidence_status_definitions": {
+    "verified_operational": "Public evidence describes an operating platform, transaction pathway, or established relationship.",
+    "verified_activity": "A regulator, government body or organisation has issued a policy, standard, register or documented activity; this does not prove implementation by every affected actor.",
+    "announced_planned": "A future initiative, target or deployment has been announced but is not established as operational.",
+    "hypothesis_unverified": "A research hypothesis not yet supported by sufficient public evidence."
+  },
+  "sources": [
+    {
+      "id": "S001",
+      "title": "MoHAP — National Policy for the Promotion of Smart Health Services and AI in the Health Sector",
+      "publisher": "Ministry of Health and Prevention",
+      "published": "2026-11-26",
+      "accessed": "2026-11-28",
+      "source_type": "Government policy announcement",
+      "url": "https://mohap.gov.ae/en/w/mohap-launches-new-initiatives-to-advance-healthcare-services-through-innovation-and-agentic-ai",
+      "evidence_scope": "National policy direction and two-year agentic-AI target.",
+      "limitations": "The 50% figure is a future target, not an achieved deployment rate."
+    },
+    {
+      "id": "S002",
+      "title": "Malaffi — AI Physician Assistant integrated into Malaffi",
+      "publisher": "Malaffi",
+      "published": "2026-11-10",
+      "accessed": "2026-11-28",
+      "source_type": "Platform operator announcement",
+      "url": "https://www.malaffi.ae/abu-dhabi-integrates-ai-physician-assistant-into-malaffi-to-support-physicians-and-enable-more-time-for-patient-care/",
+      "evidence_scope": "DoH/ADHDS collaboration, Ossi integration, Azure UAE hosting and physician-support use case.",
+      "limitations": "Does not disclose full contract, data-processing terms, model architecture or all permission controls."
+    },
+    {
+      "id": "S003",
+      "title": "Core42 — Al Wathba Insurance goes live with Agentic AI powered by Core42 Compass",
+      "publisher": "Core42",
+      "published": "2026-11-16",
+      "accessed": "2026-11-28",
+      "source_type": "Technology vendor announcement",
+      "url": "https://www.core42.ai/resources/news/al-wathba-insurance-goes-live-with-agentic-ai-powered-by-core42-compass",
+      "evidence_scope": "Production case-management deployment, MagOneAI orchestration and Compass model serving.",
+      "limitations": "Performance figures are company-reported; contract terms and independent outcome validation are not public in this source."
+    },
+    {
+      "id": "S004",
+      "title": "WAM — UAE AI Office organises specialised agentic AI training programme",
+      "publisher": "Emirates News Agency (WAM)",
+      "published": "2026-11-02",
+      "accessed": "2026-11-28",
+      "source_type": "Government news agency report",
+      "url": "https://www.wam.ae/en/article/c31xc7f-uae-office-organises-specialised-training",
+      "evidence_scope": "EHS, UAE AI Office and Siemens training and pilot-identification activity.",
+      "limitations": "Training and pilot identification do not establish a production deployment."
+    },
+    {
+      "id": "S005",
+      "title": "Riayati — National Unified Medical Record",
+      "publisher": "Ministry of Health and Prevention",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Official platform description",
+      "url": "https://mohap.gov.ae/en/riayati",
+      "evidence_scope": "Riayati NUMR role, connected systems, cross-emirate integration and access model.",
+      "limitations": "The page reports aggregate platform metrics and states last updated October 2024; current totals should not be treated as 2026 live counts."
+    },
+    {
+      "id": "S006",
+      "title": "About NUMR",
+      "publisher": "Ministry of Health and Prevention",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Official programme description",
+      "url": "https://mohap.gov.ae/en/riayati/about-numr",
+      "evidence_scope": "Riayati integration with NABIDH, Malaffi and ICP; connected facilities and clinical data exchange.",
+      "limitations": "Page states last updated October 2024; integration description does not establish unrestricted or universal record access."
+    },
+    {
+      "id": "S007",
+      "title": "NABIDH — Dubai Health Information Exchange",
+      "publisher": "Dubai Health Authority",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Official platform description",
+      "url": "https://nabidh.dha.gov.ae/",
+      "evidence_scope": "NABIDH is Dubai's HIE for exchange of medical records between healthcare providers; landing page displays metrics updated 2 November 2026.",
+      "limitations": "Landing page data labels were partly inaccessible in text extraction; avoid quoting totals until directly verified."
+    },
+    {
+      "id": "S008",
+      "title": "DHA — Projects and Initiatives: Unified Health Record Platform (NABIDH)",
+      "publisher": "Dubai Health Authority",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Regulator platform description",
+      "url": "https://www.dha.gov.ae/en/aboutus/projectsAndInitiatives",
+      "evidence_scope": "NABIDH purpose: secure exchange and unification of patient health data across public and private Dubai facilities.",
+      "limitations": "Describes intended platform function; does not disclose all technical or contractual operating arrangements."
+    },
+    {
+      "id": "S009",
+      "title": "DoH — Malaffi",
+      "publisher": "Department of Health — Abu Dhabi",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Regulator platform description",
+      "url": "https://www.doh.gov.ae/en/featured/malaffi.aspx",
+      "evidence_scope": "Malaffi is DoH's strategic HIE initiative and is operated by ADHDS, an M42 company, through a public-private partnership.",
+      "limitations": "The page's facility count is dynamic; ownership of the operator is not equivalent to ownership of all exchanged health records."
+    },
+    {
+      "id": "S010",
+      "title": "DoH — Health Information Exchange Standards 2026",
+      "publisher": "Department of Health — Abu Dhabi",
+      "published": "2026",
+      "accessed": "2026-11-28",
+      "source_type": "Regulatory technical standards",
+      "url": "https://www.doh.gov.ae/en/resources/HIE",
+      "evidence_scope": "Mandatory coding, units, data classification, minimum data set and 2026 data standards for information sent to Malaffi.",
+      "limitations": "A standard mandate is not proof that every facility is fully compliant or that data quality is uniform."
+    },
+    {
+      "id": "S011",
+      "title": "DoH — Shafafiya",
+      "publisher": "Department of Health — Abu Dhabi",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Regulator platform and data-standard description",
+      "url": "https://www.doh.gov.ae/en/shafafiya",
+      "evidence_scope": "Shafafiya Post Office is DoH-provided data-exchange software and web services; the portal defines standards for electronic transactions among healthcare entities, including provider claims to payers.",
+      "limitations": "Describes the platform and transaction model; does not establish that every claim or payer workflow is executed through a single centralised decision engine."
+    },
+    {
+      "id": "S012",
+      "title": "MoHAP — E-Claims Post Office",
+      "publisher": "Ministry of Health and Prevention",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Official platform description",
+      "url": "https://mohap.gov.ae/en/riayati/e-claims-post-office",
+      "evidence_scope": "Secure claims-related exchange between providers and payers in the Northern Emirates, including eligibility, authorisations, claim submissions, e-prescriptions and responses.",
+      "limitations": "Page states last updated October 2024; reported counts are historical page metrics, not confirmed current totals."
+    },
+    {
+      "id": "S013",
+      "title": "MoHAP — Latest developments introduced to E-Claims Post Office",
+      "publisher": "Ministry of Health and Prevention",
+      "published": "2022-10-11",
+      "accessed": "2026-11-28",
+      "source_type": "Government announcement",
+      "url": "https://mohap.gov.ae/en/w/mohap-showcases-latest-developments-introduced-to-e-claims-post-office",
+      "evidence_scope": "E-Claims Post Office launched in October 2020 under NUMR-Riayati to manage and track electronic insurance claim information using unified coding.",
+      "limitations": "Historical launch/operating description; not a current performance audit."
+    },
+    {
+      "id": "S014",
+      "title": "DoH Circular 2024/176 — Mandatory upload and update of insured member records on Shafafiya",
+      "publisher": "Department of Health — Abu Dhabi",
+      "published": "2024-09-24",
+      "accessed": "2026-11-28",
+      "source_type": "Regulatory circular",
+      "url": "https://www.doh.gov.ae/-/media/54272B0E4A7742E6B93EF2C76078CDF4.ashx",
+      "evidence_scope": "DoH-licensed insurers and TPAs must upload/update member coverage and personal records electronically within 72 hours or three business days, subject to phased categories.",
+      "limitations": "The circular defines an obligation; compliance rates were not established by this source."
+    },
+    {
+      "id": "S015",
+      "title": "CBUAE — Instructions for Licensing Health Insurance TPAs",
+      "publisher": "Central Bank of the UAE",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Regulatory rulebook",
+      "url": "https://centralbank.ae/en/rulebook/insurance/licensing-health-insurance/the-instructions-for-licensing-health-insurance-third-party-administrators-and-regulation-and-control-of-their-business/",
+      "evidence_scope": "Federal TPA licensing and business-control framework; page last updated 24 February 2026.",
+      "limitations": "Federal registration does not replace emirate-level health authority rules; check current amendments and emirate permits."
+    },
+    {
+      "id": "S016",
+      "title": "CBUAE Rulebook — Article 3: TPA registration and emirate rules",
+      "publisher": "Central Bank of the UAE",
+      "published": "2011-12-04",
+      "accessed": "2026-11-28",
+      "source_type": "Regulatory rule",
+      "url": "https://rulebook.centralbank.ae/en/rulebook/article-3-10",
+      "evidence_scope": "TPA activity requires registration and TPAs must adhere to the regulations and instructions of the medical authority in each emirate.",
+      "limitations": "Legacy rulebook article; read with the current consolidated instructions and any later amendments."
+    },
+    {
+      "id": "S017",
+      "title": "CBUAE Rulebook — Article 15: TPA operating obligations",
+      "publisher": "Central Bank of the UAE",
+      "published": "2011-12-04",
+      "accessed": "2026-11-28",
+      "source_type": "Regulatory rule",
+      "url": "https://rulebook.centralbank.ae/en/rulebook/article-15-11",
+      "evidence_scope": "TPA duties include claims payment handling, separate accounting for insurer funds, reporting and restrictions on underwriting.",
+      "limitations": "Legacy rulebook article; applicability and amendments should be checked against the current consolidated rule set and contracts."
+    },
+    {
+      "id": "S018",
+      "title": "DoH — Standard Provider Contract update, Circular 2024/180",
+      "publisher": "Department of Health — Abu Dhabi",
+      "published": "2024-10-03",
+      "accessed": "2026-11-28",
+      "source_type": "Regulatory circular",
+      "url": "https://www.doh.gov.ae/-/media/B09991ACED644F189592A95C9D7785F1.ashx",
+      "evidence_scope": "Updated Standard Provider Contract for providers, insurers and TPAs effective for services from 1 January 2025.",
+      "limitations": "Circular establishes an updated contract framework; it does not disclose individual payer-provider contract terms."
+    },
+    {
+      "id": "S019",
+      "title": "DoH — Health Insurance Legislation, Book 2",
+      "publisher": "Department of Health — Abu Dhabi",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Legislation / regulatory manual",
+      "url": "https://www.doh.gov.ae/-/media/AFAD86A6E3FF447DA030ED194F31CFB6.ashx",
+      "evidence_scope": "Abu Dhabi rules allow insurers to contract TPAs; insurer and TPA are jointly liable for insurer obligations under the cited provisions; TPAs may not own/manage provider facilities.",
+      "limitations": "Legal interpretation requires review of current consolidated law, regulations and subsequent amendments."
+    },
+    {
+      "id": "S020",
+      "title": "DoH — Health Information Exchange and Shafafiya Reporting Requirements",
+      "publisher": "Department of Health — Abu Dhabi",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Regulator reporting and standards portal",
+      "url": "https://www.doh.gov.ae/en/shafafiya/reporting",
+      "evidence_scope": "Portal lists real-time electronic claims submission requirements and reporting obligations, including clinical and claims-related reporting.",
+      "limitations": "Portal index references requirements but individual circulars and technical specifications must be reviewed for exact scope and effective dates."
+    },
+    {
+      "id": "S021",
+      "title": "DHA — Health Insurance Permit Services",
+      "publisher": "Dubai Health Authority",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Regulatory licensing service",
+      "url": "https://dha.gov.ae/en/healthInsurance/healthInsurancePermitServices",
+      "evidence_scope": "DHA permit framework includes health insurance companies, participating insurers, brokers and TPAs operating in Dubai.",
+      "limitations": "Permit listing is emirate-specific and should not be treated as the complete federal register."
+    },
+    {
+      "id": "S022",
+      "title": "CBUAE — Register Insurance Entities",
+      "publisher": "Central Bank of the UAE",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Regulatory register landing page",
+      "url": "https://centralbank.ae/en/licensing/",
+      "evidence_scope": "CBUAE provides a 2026 entity list for insurance entities.",
+      "limitations": "The downloadable register was not parsed in this research pass; no insurer or TPA counts are asserted here."
+    },
+    {
+      "id": "S023",
+      "title": "UAE Government — ICT in the health sector: legislation and policies",
+      "publisher": "UAE Government",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Government legal-policy overview",
+      "url": "https://u.ae/en/about-the-uae/digital-uae/whole-of-government-approach/digital-health/ict-in-the-health-sector",
+      "evidence_scope": "Federal Law No. 2 of 2019 and health-data confidentiality, integrity, availability and authorisation principles.",
+      "limitations": "Summary page is not a substitute for the full law, implementing decisions or regulator-specific standards."
+    },
+    {
+      "id": "S024",
+      "title": "DoH — Shafafiya portal and Post Office",
+      "publisher": "Department of Health — Abu Dhabi",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Regulator platform and transaction-standard description",
+      "url": "https://www.doh.gov.ae/en/shafafiya",
+      "evidence_scope": "Shafafiya standards and secure Post Office transaction exchange; provider claims to payer; sender/receiver routing.",
+      "limitations": "Data exchange and technical validation do not establish payer adjudication or autonomous workflow execution."
+    },
+    {
+      "id": "S025",
+      "title": "DoH Circular 2024/176 — Mandatory upload and update of insured member records on Shafafiya",
+      "publisher": "Department of Health — Abu Dhabi",
+      "published": "2024-09-24",
+      "accessed": "2026-11-28",
+      "source_type": "Regulatory circular",
+      "url": "https://www.doh.gov.ae/-/media/54272B0E4A7742E6B93EF2C76078CDF4.ashx",
+      "evidence_scope": "DoH-licensed insurers and TPAs must upload/update member coverage and personal records on Shafafiya within specified timeframes.",
+      "limitations": "Obligation does not prove compliance or identify which organisation uploaded which records."
+    },
+    {
+      "id": "S026",
+      "title": "DoH — Claims and Adjudication Rules V2025.1",
+      "publisher": "Department of Health — Abu Dhabi",
+      "published": "2025",
+      "accessed": "2026-11-28",
+      "source_type": "Regulatory claims and adjudication rules",
+      "url": "https://www.doh.gov.ae/-/media/Feature/shafifya/Prices/Adjudication-Rules/DOH-Claims-and-Adjudication-Rules-V20251.ashx",
+      "evidence_scope": "Mandatory tariff and claims/adjudication rules applicable to DoH-approved healthcare entities, providers and payers.",
+      "limitations": "Framework rules do not disclose payer-specific internal decision engines, delegation or automation."
+    },
+    {
+      "id": "S027",
+      "title": "Thiqa — Abu Dhabi government health programme",
+      "publisher": "Thiqa",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Official programme information",
+      "url": "https://www.thiqa.ae/",
+      "evidence_scope": "Thiqa is a government-sponsored health insurance programme in Abu Dhabi, managed by Daman since 2008.",
+      "limitations": "Exact eligibility and current product/network rules should be checked against latest programme materials."
+    },
+    {
+      "id": "S028",
+      "title": "PureHealth — Consolidated Financial Statements 2025",
+      "publisher": "PureHealth",
+      "published": "2025",
+      "accessed": "2026-11-28",
+      "source_type": "Consolidated financial statements",
+      "url": "https://purehealth.ae/wp-content/uploads/2025/07/2025-ac-30-June-PHH-Consolidated-FS-English.pdf",
+      "evidence_scope": "Identifies Daman as a wholly owned subsidiary of PureHealth.",
+      "limitations": "Group ownership does not prove centralised operational control of claims decisions or data."
+    },
+    {
+      "id": "S029",
+      "title": "Daman — Thiqa coverage policy document",
+      "publisher": "Daman",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Programme administration document",
+      "url": "https://www.damanhealth.ae/wp-content/uploads/2023/12/Thiqa-Coverage-for-Assisted-Reproductive-Treatment-Services-External.pdf",
+      "evidence_scope": "Explicitly identifies Thiqa plans as administered by Daman.",
+      "limitations": "Document covers a specific treatment policy and is not a complete description of all Thiqa administration."
+    }
+  ],
+  "entities": [
+    {
+      "id": "ENT001",
+      "name": "Riayati / National Unified Medical Record (NUMR)",
+      "category": "national_health_information_exchange",
+      "jurisdiction": "Federal / UAE",
+      "evidence": [
+        "S005",
+        "S006"
+      ],
+      "notes": "National programme/platform described as integrating emirate-level HIEs; distinguish the NUMR programme from the individual emirate HIE operators."
+    },
+    {
+      "id": "ENT002",
+      "name": "NABIDH",
+      "category": "health_information_exchange",
+      "jurisdiction": "Dubai",
+      "evidence": [
+        "S007",
+        "S008"
+      ],
+      "notes": "Dubai HIE for provider-to-provider medical record exchange; DHA is the regulator/platform sponsor in official descriptions."
+    },
+    {
+      "id": "ENT003",
+      "name": "Dubai Health Authority (DHA)",
+      "category": "regulator",
+      "jurisdiction": "Dubai",
+      "evidence": [
+        "S008",
+        "S021"
+      ],
+      "notes": "Health regulator and authority for Dubai health insurance permits; do not conflate its regulatory role with the operator of every connected facility system."
+    },
+    {
+      "id": "ENT004",
+      "name": "Malaffi",
+      "category": "health_information_exchange",
+      "jurisdiction": "Abu Dhabi",
+      "evidence": [
+        "S009",
+        "S010"
+      ],
+      "notes": "Abu Dhabi HIE; operated by ADHDS under a public-private partnership with DoH."
+    },
+    {
+      "id": "ENT005",
+      "name": "Abu Dhabi Health Data Services (ADHDS)",
+      "category": "platform_operator",
+      "jurisdiction": "Abu Dhabi",
+      "evidence": [
+        "S002",
+        "S009"
+      ],
+      "notes": "M42 company operating Malaffi; operator status does not establish ownership of patient data."
+    },
+    {
+      "id": "ENT006",
+      "name": "Shafafiya / Shafafiya Post Office",
+      "category": "healthcare_data_and_transaction_exchange",
+      "jurisdiction": "Abu Dhabi",
+      "evidence": [
+        "S011",
+        "S014",
+        "S020"
+      ],
+      "notes": "DoH data standards portal and exchange software/web services; supports health-sector electronic transactions, including claims-related exchange."
+    },
+    {
+      "id": "ENT007",
+      "name": "E-Claims Post Office",
+      "category": "payer_provider_transaction_exchange",
+      "jurisdiction": "Northern Emirates / UAE",
+      "evidence": [
+        "S012",
+        "S013"
+      ],
+      "notes": "Riayati component for secure payer-provider insurance transaction exchange; distinguish it from clinical HIE functions."
+    },
+    {
+      "id": "ENT008",
+      "name": "Department of Health — Abu Dhabi (DoH)",
+      "category": "regulator",
+      "jurisdiction": "Abu Dhabi",
+      "evidence": [
+        "S009",
+        "S010",
+        "S011",
+        "S014",
+        "S018",
+        "S019"
+      ],
+      "notes": "Regulates Abu Dhabi health system and health insurance framework; publishes HIE standards, Shafafiya specifications and payer-provider rules."
+    },
+    {
+      "id": "ENT009",
+      "name": "Central Bank of the UAE (CBUAE)",
+      "category": "federal_insurance_regulator",
+      "jurisdiction": "Federal / UAE",
+      "evidence": [
+        "S015",
+        "S016",
+        "S017",
+        "S022"
+      ],
+      "notes": "Federal insurance and TPA registration/regulatory authority; emirate health authority rules also apply to health insurance operations."
+    },
+    {
+      "id": "ENT010",
+      "name": "Health insurance companies / payers",
+      "category": "payer",
+      "jurisdiction": "UAE / emirate-specific",
+      "evidence": [
+        "S012",
+        "S014",
+        "S015",
+        "S018",
+        "S019"
+      ],
+      "notes": "Generic actor class only; individual insurer nodes require a verified register entry or source-specific evidence."
+    },
+    {
+      "id": "ENT011",
+      "name": "Third-party administrators (TPAs)",
+      "category": "claims_administrator",
+      "jurisdiction": "UAE / emirate-specific",
+      "evidence": [
+        "S014",
+        "S015",
+        "S016",
+        "S017",
+        "S018",
+        "S019",
+        "S021"
+      ],
+      "notes": "Generic actor class only; registration, licensing, contracts and operational scope vary by federal and emirate requirements."
+    },
+    {
+      "id": "ENT012",
+      "name": "Healthcare providers",
+      "category": "provider",
+      "jurisdiction": "UAE / emirate-specific",
+      "evidence": [
+        "S011",
+        "S012",
+        "S014",
+        "S018",
+        "S019"
+      ],
+      "notes": "Generic actor class; provider participation in a platform or network should be evidenced individually where possible."
+    },
+    {
+      "id": "ENT013",
+      "name": "Shafafiya / Shafafiya Post Office",
+      "category": "healthcare_transaction_exchange",
+      "jurisdiction": "Abu Dhabi",
+      "evidence": [
+        "S024",
+        "S025"
+      ],
+      "notes": "DoH-provided standards and secure transaction exchange; supports provider-payer claims-related data exchange, not a central adjudication engine."
+    },
+    {
+      "id": "ENT014",
+      "name": "Daman",
+      "category": "health_insurer_and_programme_administrator",
+      "jurisdiction": "UAE / Abu Dhabi",
+      "evidence": [
+        "S027",
+        "S028",
+        "S029"
+      ],
+      "notes": "PureHealth wholly owned subsidiary and manager of Thiqa. Current DoH authorisation and plan-specific networks still require verification."
+    },
+    {
+      "id": "ENT015",
+      "name": "Thiqa",
+      "category": "government_health_insurance_programme",
+      "jurisdiction": "Abu Dhabi",
+      "evidence": [
+        "S027",
+        "S029"
+      ],
+      "notes": "Government-sponsored programme, distinct from Daman as its administrator."
+    },
+    {
+      "id": "ENT016",
+      "name": "PureHealth",
+      "category": "healthcare_and_insurance_group",
+      "jurisdiction": "UAE / Abu Dhabi",
+      "evidence": [
+        "S028"
+      ],
+      "notes": "Group ownership relationship to Daman documented; do not infer centralised decision control."
+    },
+    {
+      "id": "ENT017",
+      "name": "Health insurers / payers (actor class)",
+      "category": "payer_actor_class",
+      "jurisdiction": "Abu Dhabi",
+      "evidence": [
+        "S024",
+        "S026"
+      ],
+      "notes": "Generic payer class in DoH Shafafiya and claims rules. Named DoH-authorised roster not yet extracted."
+    },
+    {
+      "id": "ENT018",
+      "name": "Licensed TPAs (actor class)",
+      "category": "claims_administrator_actor_class",
+      "jurisdiction": "Abu Dhabi",
+      "evidence": [
+        "S025"
+      ],
+      "notes": "Generic actor class covered by DoH member-data reporting circular. No named insurer-TPA contract asserted."
+    },
+    {
+      "id": "ENT019",
+      "name": "Healthcare providers (actor class)",
+      "category": "provider_actor_class",
+      "jurisdiction": "Abu Dhabi",
+      "evidence": [
+        "S024",
+        "S026"
+      ],
+      "notes": "Generic provider class submitting structured transactions and claims; individual networks and contracts remain facility/plan-specific."
+    },
+    {
+      "id": "ENT020",
+      "name": "DoH Claims and Adjudication Rules V2025.1",
+      "category": "claims_regulatory_framework",
+      "jurisdiction": "Abu Dhabi",
+      "evidence": [
+        "S026"
+      ],
+      "notes": "Regulatory framework for approved providers and payers; not a payer-specific adjudication engine."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "REL001",
+      "from": "ENT001",
+      "to": "ENT002",
+      "type": "clinical_data_exchange_integration",
+      "status": "verified_operational",
+      "evidence": [
+        "S006"
+      ],
+      "description": "MoHAP states Riayati NUMR is integrated with NABIDH to support the national unified medical record.",
+      "limits": "Integration does not imply that every record is universally accessible or that Riayati owns all source records."
+    },
+    {
+      "id": "REL002",
+      "from": "ENT001",
+      "to": "ENT004",
+      "type": "clinical_data_exchange_integration",
+      "status": "verified_operational",
+      "evidence": [
+        "S006"
+      ],
+      "description": "MoHAP states Riayati NUMR is integrated with Malaffi.",
+      "limits": "Cross-platform integration is not evidence of unrestricted access or a single centralised database operator."
+    },
+    {
+      "id": "REL003",
+      "from": "ENT003",
+      "to": "ENT002",
+      "type": "regulatory_platform_relationship",
+      "status": "verified_operational",
+      "evidence": [
+        "S008"
+      ],
+      "description": "DHA identifies NABIDH as Dubai's unified health record platform for secure exchange across public and private facilities.",
+      "limits": "Public descriptions do not specify all vendor, hosting or operational contracting arrangements."
+    },
+    {
+      "id": "REL004",
+      "from": "ENT008",
+      "to": "ENT004",
+      "type": "regulatory_platform_relationship",
+      "status": "verified_operational",
+      "evidence": [
+        "S009",
+        "S010"
+      ],
+      "description": "DoH identifies Malaffi as its strategic HIE initiative and mandates technical/data standards for information transmitted to the exchange.",
+      "limits": "Regulatory mandate and platform operation are distinct roles; ADHDS operates Malaffi."
+    },
+    {
+      "id": "REL005",
+      "from": "ENT005",
+      "to": "ENT004",
+      "type": "platform_operation",
+      "status": "verified_operational",
+      "evidence": [
+        "S009"
+      ],
+      "description": "ADHDS operates Malaffi under a public-private partnership with DoH; ADHDS is an M42 company.",
+      "limits": "Operator relationship does not establish ownership of the underlying patient records."
+    },
+    {
+      "id": "REL006",
+      "from": "ENT007",
+      "to": "ENT010",
+      "type": "payer_provider_claims_transaction",
+      "status": "verified_operational",
+      "evidence": [
+        "S012",
+        "S013"
+      ],
+      "description": "E-Claims Post Office facilitates secure exchange of eligibility, authorisation, claim submissions, e-prescription and payer responses between providers and payers in the Northern Emirates.",
+      "limits": "This is a transaction-exchange pathway, not proof that the platform itself adjudicates claims or determines payer liability."
+    },
+    {
+      "id": "REL007",
+      "from": "ENT007",
+      "to": "ENT012",
+      "type": "payer_provider_claims_transaction",
+      "status": "verified_operational",
+      "evidence": [
+        "S012"
+      ],
+      "description": "Healthcare providers use the E-Claims Post Office to submit eligibility and authorisation requests, e-prescriptions and claims and receive payer responses.",
+      "limits": "Exact participation and current facility counts require a current register or technical onboarding list."
+    },
+    {
+      "id": "REL008",
+      "from": "ENT008",
+      "to": "ENT006",
+      "type": "regulatory_platform_relationship",
+      "status": "verified_operational",
+      "evidence": [
+        "S011"
+      ],
+      "description": "DoH provides Shafafiya standards and the Shafafiya Post Office exchange software/web services for healthcare partners.",
+      "limits": "DoH's regulatory role should not be conflated with payer adjudication or the commercial operation of each payer's claims platform."
+    },
+    {
+      "id": "REL009",
+      "from": "ENT006",
+      "to": "ENT012",
+      "type": "healthcare_transaction_exchange",
+      "status": "verified_operational",
+      "evidence": [
+        "S011",
+        "S020"
+      ],
+      "description": "Shafafiya supports structured electronic transactions among healthcare entities, including provider encounters and claims-related information.",
+      "limits": "The source describes transaction standards and exchange capabilities; it does not prove every provider workflow is fully automated."
+    },
+    {
+      "id": "REL010",
+      "from": "ENT012",
+      "to": "ENT010",
+      "type": "provider_claims_to_payer",
+      "status": "verified_operational",
+      "evidence": [
+        "S011"
+      ],
+      "description": "DoH's Shafafiya model explicitly describes a provider submitting claims for services to a payer.",
+      "limits": "Generic system relationship; individual contractual arrangements and routing paths are not specified."
+    },
+    {
+      "id": "REL011",
+      "from": "ENT010",
+      "to": "ENT011",
+      "type": "regulatory_permitted_administration",
+      "status": "verified_activity",
+      "evidence": [
+        "S015",
+        "S016",
+        "S019"
+      ],
+      "description": "Federal rules establish a registration framework for TPAs; Abu Dhabi law permits an insurer to contract a TPA and provides for joint liability for insurer obligations under the cited provisions. This is a legally permitted operating model, not evidence of a specific executed insurer–TPA contract.",
+      "limits": "No named insurer–TPA contract is asserted. Specific appointments, service scopes and delegated authorities require contract- or company-specific evidence."
+    },
+    {
+      "id": "REL012",
+      "from": "ENT011",
+      "to": "ENT012",
+      "type": "regulatory_defined_provider_interface",
+      "status": "verified_activity",
+      "evidence": [
+        "S017",
+        "S019"
+      ],
+      "description": "Regulatory rules describe TPA obligations in relation to provider agreements and claims administration/payment handling, establishing a regulated interface between the actor classes.",
+      "limits": "This is a regulatory role description, not proof of any named TPA's provider network or authority to make every clinical or coverage decision."
+    },
+    {
+      "id": "REL013",
+      "from": "ENT008",
+      "to": "ENT010",
+      "type": "insurance_member_data_reporting",
+      "status": "verified_activity",
+      "evidence": [
+        "S014"
+      ],
+      "description": "DoH requires licensed insurers and TPAs to upload/update insured member coverage and personal records on Shafafiya within the specified timeframe.",
+      "limits": "The circular establishes a requirement; actual compliance and data completeness have not been measured here."
+    },
+    {
+      "id": "REL014",
+      "from": "ENT008",
+      "to": "ENT011",
+      "type": "insurance_member_data_reporting",
+      "status": "verified_activity",
+      "evidence": [
+        "S014"
+      ],
+      "description": "DoH's circular expressly applies the member-record upload/update requirement to TPAs licensed in Abu Dhabi.",
+      "limits": "Does not identify which TPA uploaded which records or demonstrate compliance."
+    },
+    {
+      "id": "REL015",
+      "from": "ENT003",
+      "to": "ENT011",
+      "type": "emirate_health_insurance_permit",
+      "status": "verified_activity",
+      "evidence": [
+        "S021"
+      ],
+      "description": "DHA's permit services include permits for TPAs and other health-insurance participants operating in Dubai.",
+      "limits": "A permit category does not identify a named TPA's current permit status unless the underlying listing is checked."
+    },
+    {
+      "id": "REL016",
+      "from": "ENT009",
+      "to": "ENT011",
+      "type": "federal_tpa_registration",
+      "status": "verified_activity",
+      "evidence": [
+        "S015",
+        "S016"
+      ],
+      "description": "CBUAE maintains the federal TPA registration/licensing framework; TPAs must also comply with the relevant emirate medical authority's rules.",
+      "limits": "The current entity-level register has not yet been parsed; no TPA count or company status is asserted."
+    },
+    {
+      "id": "REL017",
+      "from": "ENT008",
+      "to": "ENT012",
+      "type": "provider_payer_contract_framework",
+      "status": "verified_activity",
+      "evidence": [
+        "S018",
+        "S019"
+      ],
+      "description": "DoH's Standard Provider Contract governs contractual relationships among healthcare providers, insurers and TPAs in Abu Dhabi; the updated contract applied to services from 1 January 2025.",
+      "limits": "Framework-level evidence only; individual signed contracts, rates and payment terms are not public in these sources."
+    },
+    {
+      "id": "REL018",
+      "from": "ENT008",
+      "to": "ENT013",
+      "type": "regulatory_transaction_exchange",
+      "status": "verified_operational",
+      "evidence": [
+        "S024"
+      ],
+      "description": "DoH provides Shafafiya standards and Post Office web services for secure exchange of structured healthcare transactions.",
+      "limits": "The exchange routes data; it does not decide payer liability."
+    },
+    {
+      "id": "REL019",
+      "from": "ENT019",
+      "to": "ENT013",
+      "type": "provider_claim_transaction_submission",
+      "status": "verified_operational",
+      "evidence": [
+        "S024"
+      ],
+      "description": "Providers submit structured encounter and claim transactions through Shafafiya.",
+      "limits": "Generic actor-class relationship; exact routes and contracts vary."
+    },
+    {
+      "id": "REL020",
+      "from": "ENT013",
+      "to": "ENT017",
+      "type": "payer_claim_transaction_exchange",
+      "status": "verified_operational",
+      "evidence": [
+        "S024"
+      ],
+      "description": "Shafafiya supports provider claims addressed to payers through sender/receiver transaction routing.",
+      "limits": "Transaction exchange is not adjudication."
+    },
+    {
+      "id": "REL021",
+      "from": "ENT008",
+      "to": "ENT017",
+      "type": "insurance_member_data_reporting",
+      "status": "verified_activity",
+      "evidence": [
+        "S025"
+      ],
+      "description": "DoH requires licensed insurers to upload/update insured member coverage and personal records on Shafafiya.",
+      "limits": "Regulatory obligation; compliance not measured."
+    },
+    {
+      "id": "REL022",
+      "from": "ENT008",
+      "to": "ENT018",
+      "type": "tpa_member_data_reporting",
+      "status": "verified_activity",
+      "evidence": [
+        "S025"
+      ],
+      "description": "DoH circular expressly applies member-data upload/update requirements to Abu Dhabi-licensed TPAs.",
+      "limits": "Does not prove named TPA activity or a named payer contract."
+    },
+    {
+      "id": "REL023",
+      "from": "ENT018",
+      "to": "ENT013",
+      "type": "tpa_member_data_exchange",
+      "status": "verified_activity",
+      "evidence": [
+        "S025"
+      ],
+      "description": "Abu Dhabi-licensed TPAs are required to update insured member records through Shafafiya.",
+      "limits": "Does not establish delegated adjudication authority."
+    },
+    {
+      "id": "REL024",
+      "from": "ENT008",
+      "to": "ENT020",
+      "type": "claims_rule_publication",
+      "status": "verified_activity",
+      "evidence": [
+        "S026"
+      ],
+      "description": "DoH publishes Claims and Adjudication Rules and Mandatory Tariff for approved scheme participants.",
+      "limits": "Does not disclose payer-specific internal adjudication logic."
+    },
+    {
+      "id": "REL025",
+      "from": "ENT016",
+      "to": "ENT014",
+      "type": "group_ownership",
+      "status": "verified_operational",
+      "evidence": [
+        "S028"
+      ],
+      "description": "PureHealth consolidated financial statements identify Daman as a wholly owned subsidiary.",
+      "limits": "Ownership does not prove centralised claims decision-making or unrestricted data access."
+    },
+    {
+      "id": "REL026",
+      "from": "ENT014",
+      "to": "ENT015",
+      "type": "programme_management",
+      "status": "verified_operational",
+      "evidence": [
+        "S027",
+        "S029"
+      ],
+      "description": "Daman manages/administers the Thiqa government health programme.",
+      "limits": "Programme and administrator are distinct actors."
+    },
+    {
+      "id": "REL027",
+      "from": "ENT020",
+      "to": "ENT017",
+      "type": "payer_adjudication_constraints",
+      "status": "verified_activity",
+      "evidence": [
+        "S026"
+      ],
+      "description": "DoH claims rules apply to approved payers and govern standards within which claims are assessed.",
+      "limits": "Does not prove internal workflow, clinical decision authority or automation level."
+    },
+    {
+      "id": "REL028",
+      "from": "ENT020",
+      "to": "ENT019",
+      "type": "provider_billing_and_coding_rules",
+      "status": "verified_activity",
+      "evidence": [
+        "S026"
+      ],
+      "description": "DoH claims rules and the mandatory tariff define standardised coding, reporting and reimbursement requirements for participating providers.",
+      "limits": "Does not establish each provider's system implementation or payer contract terms."
+    }
+  ],
+  "open_questions": [
+    "Download and parse the current CBUAE 2026 insurance-entity register; separately identify insurers and TPAs and reconcile it with emirate-level permits.",
+    "Establish current NABIDH facility and clinician counts from a dated, readable official source; do not rely on inaccessible landing-page metrics.",
+    "Verify the current operating scope and coverage of Riayati, NABIDH, Malaffi, Shafafiya and E-Claims Post Office, including which transaction types are live in each emirate.",
+    "Identify the actual operator/vendor and hosting architecture for NABIDH, Shafafiya and E-Claims Post Office where public evidence permits.",
+    "Collect current DoH claims adjudication, medical billing, prior-authorisation and claims rules; distinguish regulatory rules from payer-specific adjudication policy.",
+    "Identify named insurers, TPAs and provider groups with source-backed relationships; do not convert generic regulatory actor classes into named edges.",
+    "Investigate who controls workflow configuration, agent identity, permission scopes, human approvals, audit logs and exception handling in each documented agentic deployment.",
+    "Trace the economic settlement chain: provider invoice, claim submission, adjudication, remittance, TPA payment handling and insurer funding; do not infer financial control from message routing.",
+    "Extract current DoH authorised insurance-provider and authorised TPA rosters and reconcile with CBUAE registration; federal registration is not emirate authorisation.",
+    "Verify Daman's current DoH authorisation and Thiqa facility/product network from official live materials.",
+    "Map named provider-payer and insurer-TPA relationships only from current plan/facility-specific evidence.",
+    "Determine where payer-specific medical necessity, benefit interpretation, clinical review and adjudication decisions sit, and whether any steps are automated or agentic."
+  ],
+  "quality_notes": [
+    "This release adds evidence records and relationship hypotheses only; it does not add nodes or edges to the visual map.",
+    "Official platform descriptions and regulator rules establish documented functions or obligations, not independent performance audits.",
+    "Historical source pages are explicitly marked; their metrics must not be presented as current without a fresh dated source.",
+    "No named insurer–TPA contract or named payer–provider contract is asserted in this registry.",
+    "Agentic AI capability is not inferred from ordinary HIE connectivity, e-claims exchange or regulatory data reporting.",
+    "Phase 1 visual map adds Shafafiya, payer/provider/TPA actor classes, DoH claims rules, and Daman–Thiqa–PureHealth relationships.",
+    "Named DoH-authorised insurer and TPA rosters remain pending; generic actor classes are not named authorised entities.",
+    "No Shafafiya-to-Malaffi integration is asserted: Malaffi is clinical HIE; Shafafiya is payer-provider transaction/claims-data exchange.",
+    "No claims-adjudication agent is inferred from claims exchange or regulatory rules."
+  ]
+}
