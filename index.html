@@ -91,6 +91,10 @@ const SOURCES={
  dha:{name:"DHA — Health Insurance Permit Services",date:"Accessed 28 Nov 2026",url:"https://dha.gov.ae/en/healthInsurance/healthInsurancePermitServices",type:"Emirate regulatory service"},
  dohlist:{name:"DoH — Lists & Tools: authorised insurers and TPAs",date:"Accessed 28 Nov 2026",url:"https://www.doh.gov.ae/en/resources",type:"Regulator list index; roster names not extracted"},
  dubaihealth:{name:"Dubai Health — Insurance Partners",date:"Updated 27 Nov 2026",url:"https://dubaihealth.ae/",type:"Provider-published partner pages"},
+ eclaimlink:{name:"eClaimLink — DHA eClaim project",date:"Accessed 28 Nov 2026",url:"https://www.eclaimlink.ae/about.aspx/default.aspx",type:"DHA platform description"},
+ whi:{name:"Workers Health Insurance — About / plans",date:"Accessed 28 Nov 2026",url:"https://www.whi.ae/",type:"Scheme website"},
+ dubaiinsurance:{name:"Dubai Insurance — 2025 financial statements",date:"2026",url:"https://feeds.dfm.ae/documents/2026/Feb/17/e966dbae-fa0d-4c14-972d-9b11461f7f68/DIN%20FINANCIALS%202025%20.pdf",type:"Company financial report"},
+ dubaihealthinsurance:{name:"Dubai.ae — Health Insurance / ENAYA",date:"Accessed 28 Nov 2026",url:"https://www.dubai.ae/living/healthcare/health-insurance",type:"Dubai government overview"},
  networks:{name:"Medicalinsurance.ae — UAE insurer network listings",date:"Read 12 Nov 2026",url:"https://medicalinsurance.ae/",type:"Secondary synthesis of published network files"},
  shj:{name:"Sharjah Health Authority — official services",date:"Accessed 28 Nov 2026",url:"https://sha.gov.ae/",type:"Local health authority"},
  whi:{name:"MoHRE — Workers Health Insurance scheme",date:"2025–2026",url:"https://www.mohre.gov.ae/",type:"Federal scheme information"},
@@ -129,7 +133,11 @@ const N={
  eclaims:{x:0,y:0,r:54,name:"E-Claims Post Office",sub:"Riayati · payer/provider exchange",group:"Claims transaction infrastructure",description:"Riayati component supporting exchange of eligibility, authorisations, claims, e-prescriptions and payer responses between providers and payers in the Northern Emirates. It is a transaction-exchange pathway, not proof that the platform adjudicates claims or determines payer liability."},
  dubai_health:{x:0,y:0,r:53,name:"Dubai Health",sub:"Provider network evidence",group:"Healthcare delivery",description:"Dubai Health's published insurance-partner pages were updated 27 November 2026. The pages list a mixture of insurers, TPAs, schemes and assistance organisations. A partner listing is evidence of a published relationship/acceptance, not proof that every product is accepted at every facility."},
  provider_acceptance:{x:0,y:0,r:52,name:"Provider acceptance",sub:"Facility / plan-specific",group:"Provider–payer relationship evidence",description:"Provider-published partner and acceptance lists provide evidence of network participation at the named provider or facility. They do not establish universal acceptance across every facility, product, tier or service; coverage and pre-authorisation may vary by plan."},
- insurer_tpa_networks:{x:0,y:0,r:55,name:"Insurer–TPA networks",sub:"Plan-dependent examples",group:"Payer administration",description:"Published network material indicates that some insurers use more than one TPA depending on the product or network. The current inventory contains secondary-sourced pairings and older files requiring direct insurer confirmation. Do not draw one permanent TPA edge for an entire insurer."}
+ eclaimlink:{x:0,y:0,r:58,name:"eClaimLink",sub:"Dubai claims exchange",group:"Claims transaction infrastructure",description:"DHA's eClaim project, implemented with Dimensions Healthcare. It provides a unified communication schema and centralized tracking, facilitating clinical and financial eClaim information among payers, providers, patients and authorities in Dubai. It is distinct from NABIDH's clinical HIE role."},
+ enaya:{x:0,y:0,r:52,name:"ENAYA",sub:"Dubai government health scheme",group:"Public health insurance programme",description:"Government of Dubai health insurance programme for Dubai government employees, their families and Dubai citizens. Distinct from mandatory private-sector insurance and DHA's permit framework."},
+ mohre:{x:0,y:0,r:48,name:"MoHRE",sub:"Federal scheme supervision",group:"Federal government",description:"The Ministry of Human Resources and Emiratisation supervises the Workers Health Insurance scheme in collaboration with ICP and MoHAP."},
+ dubai_insurance:{x:0,y:0,r:55,name:"Dubai Insurance",sub:"WHI scheme manager",group:"Insurance & scheme administration",description:"Dubai Insurance's 2025 financial report describes the Northern Emirates Health Insurance Pool under its leadership with ten participating national insurers, for nearly one million workers. Scheme management does not mean it alone underwrites every policy."},
+ whi_network:{x:0,y:0,r:52,name:"DubaiCare-N5",sub:"WHI restricted network",group:"Provider network",description:"The current WHI website identifies DUBAICARE-N5 NE Restricted Network for its Basic and Enhanced plans. This is plan/network-specific, not evidence all DubaiCare providers accept all WHI products."}, insurer_tpa_networks:{x:0,y:0,r:55,name:"Insurer–TPA networks",sub:"Plan-dependent examples",group:"Payer administration",description:"Published network material indicates that some insurers use more than one TPA depending on the product or network. The current inventory contains secondary-sourced pairings and older files requiring direct insurer confirmation. Do not draw one permanent TPA edge for an entire insurer."}
 };
 const E=[
  {id:"e1",from:"m42",to:"adhds",type:"ownership",status:"verified_operational",label:"M42 company",description:"ADHDS is identified as an M42 company. This establishes group affiliation, not unrestricted ownership of or access to every patient record.",sources:["malaffi"]},
@@ -159,6 +167,12 @@ const E=[
  {id:"e24",from:"insurer_tpa_networks",to:"tpa_register",type:"workflow",status:"secondary_corroboration",label:"Plan-dependent network examples",description:"Secondary synthesis of published insurer network material identifies multiple TPA/network pairings. These examples are not a complete contract register; some source files are old and require direct confirmation.",sources:["networks"]},
  {id:"e25",from:"shjha",to:"whi",type:"governance",status:"verified_activity",label:"Sharjah local health-insurance role",description:"Sharjah Health Authority has local health-insurance responsibilities. The federal Workers Health Insurance scheme also spans four other Northern Emirates; this edge does not imply that SHA regulates those emirates.",sources:["shj","whi"]},
  {id:"e26",from:"eclaims",to:"whi",type:"data",status:"verified_operational",label:"Northern Emirates claims exchange context",description:"E-Claims Post Office is a payer-provider transaction-exchange platform in the Northern Emirates. Do not infer that every WHI claim or all scheme administration is performed by the exchange.",sources:["eclaims","whi"]}
+ {id:"e27",from:"dha",to:"eclaimlink",type:"data",status:"verified_operational",label:"Dubai claims exchange",description:"eClaimLink is DHA's eClaim project, facilitating structured clinical and financial claim information among payers, providers, patients and authorities in Dubai. Distinct from NABIDH.",sources:["eclaimlink"]},
+ {id:"e28",from:"mohre",to:"whi",type:"governance",status:"verified_operational",label:"Federal scheme supervision",description:"MoHRE states that the Workers Health Insurance scheme operates under its supervision in collaboration with ICP and MoHAP.",sources:["whi"]},
+ {id:"e29",from:"mohap",to:"whi",type:"governance",status:"verified_operational",label:"Federal scheme collaboration",description:"The WHI programme identifies MoHAP as a collaborating federal authority, not as insurer or scheme administrator.",sources:["whi"]},
+ {id:"e30",from:"dubai_insurance",to:"whi",type:"workflow",status:"verified_activity",label:"Scheme management",description:"Dubai Insurance's 2025 financial report describes the Northern Emirates Health Insurance Pool under its leadership with ten participating national insurers. This is scheme-level management; individual insurer liabilities require policy-level evidence.",sources:["dubaiinsurance"]},
+ {id:"e31",from:"whi",to:"whi_network",type:"workflow",status:"verified_operational",label:"Plan network assignment",description:"The current WHI website lists DUBAICARE-N5 NE Restricted Network for both Basic and Enhanced plans. Do not generalise this to all products or providers.",sources:["whi"]},
+ {id:"e32",from:"enaya",to:"dha",type:"governance",status:"verified_activity",label:"Dubai government scheme context",description:"The Government of Dubai describes ENAYA as a government health insurance programme for Dubai government employees, their families and Dubai citizens. This does not establish DHA as claims administrator.",sources:["dubaihealthinsurance"]},
 ];
 
 let activeStatus="all",selectedNode=null,selectedEdge=null,query="";
@@ -171,8 +185,8 @@ function render(){svg.innerHTML="";const defs=el("defs",{});Object.entries(COLOR
 // Geographic clusters are visual groupings, not identical regulatory jurisdictions.
 const coverage={
  "ABU DHABI":{entities:["doh","m42","adhds","malaffi","ossi","azure","physicians","awnic","magure","magone","core42","cases","roadmap","doh_authorised"],edges:["e1","e2","e3","e4","e5","e6","e10","e11","e12","e13","e14","e15","e21"],cx:430,cy:800,r:510},
- "DUBAI":{entities:["dha","nabidh","dha_pi","dha_hip","dubai_health","provider_acceptance","insurer_tpa_networks"],edges:["e19","e20","e22","e23","e24"],cx:1280,cy:800,r:285},
- "NORTHERN EMIRATES":{entities:["shjha","whi","eclaims"],edges:["e25","e26"],cx:1830,cy:800,r:220}
+ "DUBAI":{entities:["dha","nabidh","eclaimlink","dha_pi","dha_hip","enaya","dubai_health","provider_acceptance","insurer_tpa_networks"],edges:["e19","e20","e22","e23","e24","e27","e32"],cx:1280,cy:800,r:360},
+ "NORTHERN EMIRATES":{entities:["shjha","whi","eclaims","dubai_insurance","whi_network"],edges:["e25","e26","e28","e29","e30","e31"],cx:1830,cy:800,r:310}
 };
 const regions=[
  {cx:900,cy:145,rx:840,ry:112,title:"FEDERAL & CROSS-EMIRATE LAYER",sub:"CBUAE registration · MoHAP · UAE AI Office · national infrastructure · shared actors"},
@@ -197,10 +211,10 @@ emirates.forEach((r,i)=>{
 });
 // Positions retain a shared federal layer and cluster emirate-specific actors without assigning cross-emirate entities to a single jurisdiction.
 const POS={
- mohap:[150,145],policy:[350,145],ai_office:[560,145],siemens:[760,145],cbu:[980,145],insurer_register:[1190,145],tpa_register:[1400,145],
+ mohap:[150,145],policy:[350,145],ai_office:[560,145],siemens:[760,145],cbu:[980,145],insurer_register:[1190,145],tpa_register:[1400,145],mohre:[1600,145],
  doh:[190,480],m42:[430,470],adhds:[280,640],malaffi:[450,800],ossi:[650,620],azure:[570,1000],physicians:[280,970],awnic:[220,1110],magure:[450,1160],magone:[650,1150],core42:[760,930],cases:[760,770],roadmap:[180,830],
- dha:[1214,620],nabidh:[1196,776],dha_pi:[1346,650],dha_hip:[1346,752],dubai_health:[1196,896],provider_acceptance:[1328,944],insurer_tpa_networks:[1406,848],
- ehs:[1600,145],shjha:[1715,720],whi:[1830,790],eclaims:[1905,940],doh_authorised:[160,610]
+ dha:[1214,560],nabidh:[1120,735],eclaimlink:[1300,755],dha_pi:[1450,575],dha_hip:[1450,680],enaya:[1190,950],dubai_health:[1330,990],provider_acceptance:[1480,1000],insurer_tpa_networks:[1510,850],
+ ehs:[1600,145],shjha:[1690,660],whi:[1830,820],eclaims:[2010,900],dubai_insurance:[1630,1010],whi_network:[1850,1100],doh_authorised:[160,610]
 };
 Object.entries(POS).forEach(([id,p])=>{if(N[id]){N[id].x=p[0];N[id].y=p[1];}});
 const visibleEdges=E.filter(e=>statusVisible(e)&&searchVisible(e));
