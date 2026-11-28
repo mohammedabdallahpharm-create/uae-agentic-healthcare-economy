@@ -91,7 +91,7 @@ const E=[
  {id:"e11",from:"magure",to:"magone",type:"ownership",status:"verified_operational",label:"Platform provider",description:"MagOneAI is Magure's enterprise agentic AI platform.",sources:["awnic"]},
  {id:"e12",from:"core42",to:"magone",type:"technology",status:"verified_operational",label:"Model serving",description:"Core42 Compass serves the models used by Al Wathba's agents. The announcement describes this as the model-serving layer, distinct from MagOneAI's orchestration layer.",sources:["awnic"]},
  {id:"e13",from:"magone",to:"cases",type:"workflow",status:"verified_operational",label:"Orchestrates case agents",description:"MagOneAI provides the orchestration and governance platform for agents performing case reading, classification, enrichment, routing and next-best-action support.",sources:["awnic"]},
- {id:"e14",from:"aw nic",to:"cases",type:"workflow",status:"verified_operational",label:"Live production workflow",description:"Al Wathba reports agentic AI live in production in case-management operations. Human professionals retain consequential decision authority.",sources:["awnic"]}
+ {id:"e14",from:"awnic",to:"cases",type:"workflow",status:"verified_operational",label:"Live production workflow",description:"Al Wathba reports agentic AI live in production in case-management operations. Human professionals retain consequential decision authority.",sources:["awnic"]}
 ];
 
 let activeStatus="all",selectedNode=null,selectedEdge=null,query="";
@@ -99,7 +99,7 @@ function el(tag,attrs,parent=svg,text){const n=document.createElementNS(NS,tag);
 function statusVisible(e){return activeStatus==="all"||e.status===activeStatus}
 function searchVisible(e){if(!query)return true;const a=N[e.from],b=N[e.to];return (a.name+" "+b.name+" "+e.label+" "+e.description+" "+e.type).toLowerCase().includes(query)}
 function render(){svg.innerHTML="";const defs=el("defs",{});Object.entries(COLORS).forEach(([k,c])=>{const m=el("marker",{id:"arr-"+k,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto",markerUnits:"userSpaceOnUse"},defs);el("path",{d:"M0 0 L10 5 L0 10 z",fill:c},m)});
-el("text",{x:36,y:40,"font-size":13,"letter-spacing":2,fill:"#9fb9af"},"UAE HEALTHCARE · SELECTED PUBLIC-EVIDENCE NETWORK");
+el("text",{x:36,y:40,"font-size":13,"letter-spacing":2,fill:"#9fb9af"},svg,"UAE HEALTHCARE · SELECTED PUBLIC-EVIDENCE NETWORK");
 const visibleEdges=E.filter(e=>statusVisible(e)&&searchVisible(e));
 const nodeIds=new Set();visibleEdges.forEach(e=>{nodeIds.add(e.from);nodeIds.add(e.to)});
 Object.entries(N).forEach(([id,n])=>{if((n.name+" "+n.group+" "+n.description).toLowerCase().includes(query))nodeIds.add(id)});
