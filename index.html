@@ -38,7 +38,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1700px;margin:aut
  </main>
  <aside class="side">
   <h2>Map intelligence</h2>
-  <div class="hint">The first release maps selected public-evidence examples, not the complete UAE healthcare market. Select any node or line to inspect the underlying relationship.</div>
+  <div class="hint">Abu Dhabi is grouped into three connected sub-bubbles. Select a node or line to inspect the relationship, evidence and limitations.</div>
   <div id="detail" class="empty">Choose an organisation or connection on the map. Evidence records and source limitations will appear here.</div>
   <div class="section-label">Relationship key</div>
   <div class="key"><span class="swatch" style="background:var(--mint)"></span> Data / information exchange</div><br>
@@ -152,6 +152,9 @@ const N={
  tpas:{x:0,y:0,r:48,name:"Licensed TPAs",sub:"Named roster pending",group:"Claims administration",description:"Regulated claims-administration actor class. DoH Circular 2024/176 requires Abu Dhabi-licensed TPAs, as well as insurers, to upload/update insured member records on Shafafiya. No named insurer–TPA contract or delegated adjudication authority is inferred."},
  providers:{x:0,y:0,r:48,name:"Healthcare providers",sub:"Provider-side claims",group:"Healthcare delivery / billing",description:"Generic provider actor class. Providers submit claims and encounter/activity data. Payer contracts, network tier, tariffs and service acceptance remain plan- and facility-specific."},
  adjudication:{x:0,y:0,r:55,name:"Claims & Adjudication Rules",sub:"DoH V2025.1 + addenda",group:"Claims governance",description:"DoH publishes the Mandatory Tariff and Claims and Adjudication Rules applicable to approved providers and payers. These constrain coding, documentation and reimbursement but do not reveal each payer's internal decision workflow."},
+
+ seha:{x:0,y:0,r:43,name:"SEHA",sub:"PureHealth · provider group",group:"Clinical delivery",description:"SEHA is identified as a wholly owned operating subsidiary of PureHealth. Its in-scope licensed healthcare facilities fall within DoH's Malaffi connection requirements; this map does not claim every SEHA facility's live connection status."},
+ daman_tpa:{x:0,y:0,r:40,name:"Daman Healthcare Solutions",sub:"TPA activity · licence pending",group:"Claims administration",description:"PureHealth's 2025 consolidated financial statements identify Daman Healthcare Solutions LLC as a 100%-owned subsidiary of Daman, with principal activity described as management of health insurance claims (TPA). Current DoH TPA authorisation and active delegated claims scope have not yet been verified."},
 };
 const E=[
  {id:"e1",from:"m42",to:"adhds",type:"ownership",status:"verified_operational",label:"M42 company",description:"ADHDS is identified as an M42 company. This establishes group affiliation, not unrestricted ownership of or access to every patient record.",sources:["malaffi"]},
@@ -199,6 +202,11 @@ const E=[
  {id:"e41",from:"daman",to:"thiqa",type:"workflow",status:"verified_operational",label:"Programme management since 2008",description:"Daman manages the Thiqa government health insurance programme. Programme identity and administrator remain distinct.",sources:["thiqa","daman_thiqa"]},
  {id:"e42",from:"adjudication",to:"payers",type:"governance",status:"verified_activity",label:"Rules constrain payer adjudication",description:"DoH claims rules apply to approved payers and govern the standards within which claims are assessed; they do not disclose each payer's internal algorithms or automation level.",sources:["doh_claims"]},
  {id:"e43",from:"adjudication",to:"providers",type:"governance",status:"verified_activity",label:"Provider billing & coding requirements",description:"DoH claims rules and mandatory tariff define standardised claim coding, reporting and reimbursement requirements for participating providers.",sources:["doh_claims"]},
+
+ {id:"e44",from:"providers",to:"malaffi",type:"governance",status:"verified_activity",label:"Malaffi connection prerequisite for Daman claims",description:"Malaffi states that healthcare facilities with agreements with Daman cannot submit claims until they complete connection to Malaffi. This is a facility-level prerequisite for the relevant Daman-contracted providers; it does not establish a direct Daman-to-Malaffi data integration.",sources:["malaffi"]},
+ {id:"e45",from:"seha",to:"malaffi",type:"governance",status:"verified_activity",label:"DoH-licensed facility connection requirement",description:"DoH requires in-scope licensed healthcare facilities to connect to Malaffi, subject to stated exemptions. SEHA's licensed facilities fall within that rule where applicable; the source does not establish that every SEHA facility's live connection has been individually verified.",sources:["malaffi"]},
+ {id:"e46",from:"purehealth",to:"seha",type:"ownership",status:"verified_operational",label:"Wholly owned operating subsidiary",description:"PureHealth's 2025 Integrated Annual Report identifies SEHA as a wholly owned operating subsidiary. This is a corporate ownership relationship, not a clinical data-flow link.",sources:["purehealth_fs"]},
+ {id:"e47",from:"daman",to:"daman_tpa",type:"ownership",status:"verified_operational",label:"100% subsidiary · TPA activity",description:"PureHealth's 2025 consolidated financial statements identify Daman Healthcare Solutions LLC as a 100%-owned subsidiary of Daman, with principal activity described as management of health insurance claims (TPA). Current DoH TPA authorisation remains unverified.",sources:["purehealth_fs"]},
 ];
 
 let activeStatus="all",selectedNode=null,selectedEdge=null,query="";
@@ -210,7 +218,7 @@ function render(){svg.innerHTML="";const defs=el("defs",{});Object.entries(COLOR
 
 // Geographic clusters are visual groupings, not identical regulatory jurisdictions.
 const coverage={
- "ABU DHABI":{entities:["doh","m42","adhds","malaffi","ossi","azure","physicians","awnic","magure","magone","core42","cases","roadmap","doh_authorised","shafafiya","daman","thiqa","purehealth","payers","tpas","providers","adjudication"],edges:["e1","e2","e3","e4","e5","e6","e10","e11","e12","e13","e14","e15","e21","e33","e34","e35","e36","e37","e38","e39","e40","e41","e42","e43"],cx:430,cy:800,r:510},
+ "ABU DHABI":{entities:["doh","m42","adhds","malaffi","ossi","azure","physicians","awnic","magure","magone","core42","cases","roadmap","doh_authorised","shafafiya","daman","thiqa","purehealth","payers","tpas","providers","adjudication","seha","daman_tpa"],edges:["e1","e2","e3","e4","e5","e6","e10","e11","e12","e13","e14","e15","e21","e33","e34","e35","e36","e37","e38","e39","e40","e41","e42","e43","e44","e45","e46","e47"],cx:430,cy:800,r:510},
  "DUBAI":{entities:["dha","nabidh","eclaimlink","dha_pi","dha_hip","enaya","dubai_health","provider_acceptance","insurer_tpa_networks"],edges:["e19","e20","e22","e23","e24","e27","e32"],cx:1320,cy:800,r:440}
 };
 const regions=Object.entries(coverage).map(([title,c])=>({...c,title,sub:c.entities.length+" mapped entities · "+c.edges.length+" mapped relationships"}));
@@ -219,12 +227,23 @@ regions.forEach((r,i)=>{
  el("text",{x:r.cx,y:r.cy-r.r+42,"text-anchor":"middle","font-size":18,"font-weight":750,"letter-spacing":2,fill:"#8fe0c6"},svg,r.title);
  el("text",{x:r.cx,y:r.cy-r.r+64,"text-anchor":"middle","font-size":10,fill:"#a5bdb4"},svg,r.sub);
 });
+const abuZones=[
+ {cx:260,cy:575,r:225,title:"1 · CLINICAL & POPULATION HEALTH",sub:"Regulation · clinical data · provider groups",fill:"#174b46",stroke:"#63b8e8"},
+ {cx:650,cy:875,r:270,title:"2 · INSURANCE & CLAIMS",sub:"Financing · transaction exchange · claims rules",fill:"#4a3d2a",stroke:"#f0c46c"},
+ {cx:255,cy:1110,r:235,title:"3 · AI & ORCHESTRATION",sub:"Clinical AI · agent platforms · case operations",fill:"#3b3155",stroke:"#b9a0f5"}
+];
+abuZones.forEach(z=>{
+ el("circle",{cx:z.cx,cy:z.cy,r:z.r,fill:z.fill,stroke:z.stroke,"stroke-width":2,opacity:.22});
+ el("text",{x:z.cx,y:z.cy-z.r+24,"text-anchor":"middle","font-size":10,"font-weight":750,"letter-spacing":.7,fill:z.stroke},svg,z.title);
+ el("text",{x:z.cx,y:z.cy-z.r+40,"text-anchor":"middle","font-size":8.5,fill:"#c1d2cb"},svg,z.sub);
+});
+
 el("text",{x:1100,y:55,"text-anchor":"middle","font-size":16,"font-weight":750,"letter-spacing":2,fill:"#8fe0c6"},svg,"FEDERAL & CROSS-EMIRATE ACTORS");
 el("text",{x:1100,y:78,"text-anchor":"middle","font-size":10,fill:"#a5bdb4"},svg,"Shared national infrastructure · federal registers · cross-emirate schemes");
 // Positions retain a shared federal layer and cluster emirate-specific actors without assigning cross-emirate entities to a single jurisdiction.
 const POS={
  mohap:[150,155],policy:[350,155],ai_office:[560,155],siemens:[760,155],cbu:[980,155],insurer_register:[1190,155],tpa_register:[1400,155],mohre:[1600,155],ehs:[1830,155],
- doh:[190,480],shafafiya:[760,520],daman:[190,1250],thiqa:[370,1260],purehealth:[570,1260],payers:[820,660],tpas:[850,850],providers:[820,1080],adjudication:[570,980],m42:[430,470],adhds:[280,640],malaffi:[450,800],ossi:[650,620],azure:[570,1000],physicians:[280,970],awnic:[220,1110],magure:[450,1160],magone:[650,1150],core42:[760,930],cases:[760,770],roadmap:[180,830],doh_authorised:[160,610],
+ doh:[160,440],m42:[350,440],adhds:[105,600],malaffi:[285,625],physicians:[170,760],seha:[420,600],doh_authorised:[70,790],shafafiya:[650,665],daman:[470,810],thiqa:[480,975],purehealth:[690,1040],payers:[850,730],tpas:[850,875],providers:[780,1010],adjudication:[650,855],daman_tpa:[520,1120],ossi:[105,930],azure:[330,930],awnic:[105,1090],magure:[285,1090],magone:[390,1230],core42:[100,1280],cases:[265,1270],roadmap:[455,1090],
  dha:[1214,560],nabidh:[1120,735],eclaimlink:[1300,755],dha_pi:[1450,575],dha_hip:[1450,680],enaya:[1190,950],dubai_health:[1330,990],provider_acceptance:[1480,1000],insurer_tpa_networks:[1510,850],
  shjha:[1960,850],whi:[1770,360],eclaims:[1980,360],dubai_insurance:[1770,560],whi_network:[1980,560]
 };
