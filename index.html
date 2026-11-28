@@ -186,7 +186,7 @@ function render(){svg.innerHTML="";const defs=el("defs",{});Object.entries(COLOR
 const coverage={
  "ABU DHABI":{entities:["doh","m42","adhds","malaffi","ossi","azure","physicians","awnic","magure","magone","core42","cases","roadmap","doh_authorised"],edges:["e1","e2","e3","e4","e5","e6","e10","e11","e12","e13","e14","e15","e21"],cx:430,cy:800,r:510},
  "DUBAI":{entities:["dha","nabidh","eclaimlink","dha_pi","dha_hip","enaya","dubai_health","provider_acceptance","insurer_tpa_networks"],edges:["e19","e20","e22","e23","e24","e27","e32"],cx:1280,cy:800,r:360},
- "NORTHERN EMIRATES":{entities:["shjha","whi","eclaims","dubai_insurance","whi_network"],edges:["e25","e26","e28","e29","e30","e31"],cx:1830,cy:800,r:310}
+ "NORTHERN EMIRATES":{entities:["shjha"],edges:["e25"],cx:1830,cy:800,r:310}
 };
 const regions=[
  {cx:900,cy:145,rx:840,ry:112,title:"FEDERAL & CROSS-EMIRATE LAYER",sub:"CBUAE registration · MoHAP · UAE AI Office · national infrastructure · shared actors"},
@@ -214,7 +214,7 @@ const POS={
  mohap:[150,145],policy:[350,145],ai_office:[560,145],siemens:[760,145],cbu:[980,145],insurer_register:[1190,145],tpa_register:[1400,145],mohre:[1600,145],
  doh:[190,480],m42:[430,470],adhds:[280,640],malaffi:[450,800],ossi:[650,620],azure:[570,1000],physicians:[280,970],awnic:[220,1110],magure:[450,1160],magone:[650,1150],core42:[760,930],cases:[760,770],roadmap:[180,830],
  dha:[1214,560],nabidh:[1120,735],eclaimlink:[1300,755],dha_pi:[1450,575],dha_hip:[1450,680],enaya:[1190,950],dubai_health:[1330,990],provider_acceptance:[1480,1000],insurer_tpa_networks:[1510,850],
- ehs:[1600,145],shjha:[1690,660],whi:[1830,820],eclaims:[2010,900],dubai_insurance:[1630,1010],whi_network:[1850,1100],doh_authorised:[160,610]
+ ehs:[1600,145],shjha:[1740,720],whi:[1530,370],eclaims:[1690,370],dubai_insurance:[1430,370],whi_network:[1810,370],doh_authorised:[160,610]
 };
 Object.entries(POS).forEach(([id,p])=>{if(N[id]){N[id].x=p[0];N[id].y=p[1];}});
 const visibleEdges=E.filter(e=>statusVisible(e)&&searchVisible(e));
