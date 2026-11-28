@@ -18,7 +18,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1700px;margin:aut
 <div class="app">
 <header class="top">
  <div><div class="eyebrow">Evidence-led ecosystem intelligence · UAE</div><h1>UAE Agent-Orchestrated<br>Healthcare Economy</h1><div class="subtitle">A living map of the organisations, infrastructure, data relationships and workflows shaping the possible transition toward agent-orchestrated healthcare. A connection is not assumed to mean autonomous execution.</div></div>
- <div class="stamp">REGIONAL MAP · 28 NOV 2026<br>Evidence baseline · v0.3</div>
+ <div class="stamp">REGIONAL MAP · 28 NOV 2026<br>Evidence baseline · v0.4</div>
 </header>
 <div class="toolbar">
  <input id="search" class="search" type="search" placeholder="Search organisations or relationships…" aria-label="Search map">
@@ -57,7 +57,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1700px;margin:aut
 <b>Bubble size:</b> represents the amount of mapped information, not market share, valuation or influence. Regional groupings do not imply identical legal jurisdiction.</div>
  </aside>
 </div>
-<div class="footer"><span>Independent research project · Public-source evidence only</span><span>Version 1.1 · Geographic bubble clusters · Evidence distinctions explicit</span></div>
+<div class="footer"><span>Independent research project · Public-source evidence only</span><span>Version 1.2 · Abu Dhabi operational sub-bubbles · Evidence distinctions explicit</span></div>
 </div>
 <script>
 const NS="http://www.w3.org/2000/svg";
@@ -157,7 +157,7 @@ const N={
  adjudication:{x:0,y:0,r:55,name:"Claims & Adjudication Rules",sub:"DoH V2025.1 + addenda",group:"Claims governance",description:"DoH publishes the Mandatory Tariff and Claims and Adjudication Rules applicable to approved providers and payers. These constrain coding, documentation and reimbursement but do not reveal each payer's internal decision workflow."},
 
  seha:{x:0,y:0,r:43,name:"SEHA",sub:"PureHealth · provider group",group:"Clinical delivery",description:"SEHA is identified as a wholly owned operating subsidiary of PureHealth. Its in-scope licensed healthcare facilities fall within DoH's Malaffi connection requirements; this map does not claim every SEHA facility's live connection status."},
- daman_tpa:{x:0,y:0,r:40,name:"Daman Healthcare Solutions",sub:"TPA activity · licence pending",group:"Claims administration",description:"PureHealth's 2025 consolidated financial statements identify Daman Healthcare Solutions LLC as a 100%-owned subsidiary of Daman, with principal activity described as management of health insurance claims (TPA). Current DoH TPA authorisation and active delegated claims scope have not yet been verified."},
+ daman_tpa:{x:0,y:0,r:40,name:"Daman TPA arm",sub:"Daman Healthcare Solutions LLC",group:"Claims administration",description:"PureHealth's 2025 consolidated financial statements identify Daman Healthcare Solutions LLC as a 100%-owned subsidiary of Daman, with principal activity described as management of health insurance claims (TPA). Current DoH TPA authorisation and active delegated claims scope have not yet been verified."},
 };
 const E=[
  {id:"e1",from:"m42",to:"adhds",type:"ownership",status:"verified_operational",label:"M42 company",description:"ADHDS is identified as an M42 company. This establishes group affiliation, not unrestricted ownership of or access to every patient record.",sources:["malaffi"]},
@@ -221,7 +221,7 @@ function render(){svg.innerHTML="";const defs=el("defs",{});Object.entries(COLOR
 
 // Geographic clusters are visual groupings, not identical regulatory jurisdictions.
 const coverage={
- "ABU DHABI":{entities:["doh","m42","adhds","malaffi","ossi","azure","physicians","awnic","magure","magone","core42","cases","roadmap","doh_authorised","shafafiya","daman","thiqa","purehealth","payers","tpas","providers","adjudication","seha","daman_tpa"],edges:["e1","e2","e3","e4","e5","e6","e10","e11","e12","e13","e14","e15","e21","e33","e34","e35","e36","e37","e38","e39","e40","e41","e42","e43","e44","e45","e46","e47"],cx:430,cy:800,r:510},
+ "ABU DHABI":{entities:["doh","m42","adhds","malaffi","ossi","azure","physicians","awnic","magure","magone","core42","cases","roadmap","doh_authorised","shafafiya","daman","thiqa","purehealth","payers","tpas","providers","adjudication","seha","daman_tpa"],edges:["e1","e2","e3","e4","e5","e6","e10","e11","e12","e13","e14","e15","e21","e33","e34","e35","e36","e37","e38","e39","e40","e41","e42","e43","e44","e45","e46","e47"],cx:430,cy:800,r:550},
  "DUBAI":{entities:["dha","nabidh","eclaimlink","dha_pi","dha_hip","enaya","dubai_health","provider_acceptance","insurer_tpa_networks"],edges:["e19","e20","e22","e23","e24","e27","e32"],cx:1320,cy:800,r:440}
 };
 const regions=Object.entries(coverage).map(([title,c])=>({...c,title,sub:c.entities.length+" mapped entities · "+c.edges.length+" mapped relationships"}));
@@ -231,14 +231,14 @@ regions.forEach((r,i)=>{
  el("text",{x:r.cx,y:r.cy-r.r+64,"text-anchor":"middle","font-size":10,fill:"#a5bdb4"},svg,r.sub);
 });
 const abuZones=[
- {cx:260,cy:575,r:225,title:"1 · CLINICAL & POPULATION HEALTH",sub:"Regulation · clinical data · provider groups",fill:"#174b46",stroke:"#63b8e8"},
- {cx:650,cy:875,r:270,title:"2 · INSURANCE & CLAIMS",sub:"Financing · transaction exchange · claims rules",fill:"#4a3d2a",stroke:"#f0c46c"},
- {cx:255,cy:1110,r:235,title:"3 · AI & ORCHESTRATION",sub:"Clinical AI · agent platforms · case operations",fill:"#3b3155",stroke:"#b9a0f5"}
+ {cx:260,cy:610,r:255,title:"1 · CLINICAL & POPULATION HEALTH",sub:"Regulation · clinical data · provider groups",fill:"#174b46",stroke:"#63b8e8"},
+ {cx:650,cy:875,r:300,title:"2 · INSURANCE & CLAIMS",sub:"Financing · transaction exchange · claims rules",fill:"#4a3d2a",stroke:"#f0c46c"},
+ {cx:255,cy:1090,r:260,title:"3 · AI & ORCHESTRATION",sub:"Clinical AI · agent platforms · case operations",fill:"#3b3155",stroke:"#b9a0f5"}
 ];
 abuZones.forEach(z=>{
  el("circle",{cx:z.cx,cy:z.cy,r:z.r,fill:z.fill,stroke:z.stroke,"stroke-width":2,opacity:.22});
- el("text",{x:z.cx,y:z.cy-z.r+24,"text-anchor":"middle","font-size":10,"font-weight":750,"letter-spacing":.7,fill:z.stroke},svg,z.title);
- el("text",{x:z.cx,y:z.cy-z.r+40,"text-anchor":"middle","font-size":8.5,fill:"#c1d2cb"},svg,z.sub);
+ el("text",{x:z.cx,y:z.cy-z.r+18,"text-anchor":"middle","font-size":10,"font-weight":750,"letter-spacing":.7,fill:z.stroke},svg,z.title);
+ el("text",{x:z.cx,y:z.cy-z.r+35,"text-anchor":"middle","font-size":8.5,fill:"#c1d2cb"},svg,z.sub);
 });
 
 el("text",{x:1100,y:55,"text-anchor":"middle","font-size":16,"font-weight":750,"letter-spacing":2,fill:"#8fe0c6"},svg,"FEDERAL & CROSS-EMIRATE ACTORS");
@@ -246,7 +246,7 @@ el("text",{x:1100,y:78,"text-anchor":"middle","font-size":10,fill:"#a5bdb4"},svg
 // Positions retain a shared federal layer and cluster emirate-specific actors without assigning cross-emirate entities to a single jurisdiction.
 const POS={
  mohap:[150,155],policy:[350,155],ai_office:[560,155],siemens:[760,155],cbu:[980,155],insurer_register:[1190,155],tpa_register:[1400,155],mohre:[1600,155],ehs:[1830,155],
- doh:[160,440],m42:[350,440],adhds:[105,600],malaffi:[285,625],physicians:[170,760],seha:[420,600],doh_authorised:[70,790],shafafiya:[650,665],daman:[470,810],thiqa:[480,975],purehealth:[690,1040],payers:[850,730],tpas:[850,875],providers:[780,1010],adjudication:[650,855],daman_tpa:[520,1120],ossi:[105,930],azure:[330,930],awnic:[105,1090],magure:[285,1090],magone:[390,1230],core42:[100,1280],cases:[265,1270],roadmap:[455,1090],
+ doh:[160,470],m42:[350,470],adhds:[105,610],malaffi:[285,635],physicians:[170,770],seha:[420,610],doh_authorised:[430,770],shafafiya:[650,700],daman:[470,810],thiqa:[480,940],purehealth:[690,1040],payers:[850,730],tpas:[850,875],providers:[780,1010],adjudication:[650,855],daman_tpa:[550,1090],ossi:[140,950],azure:[340,950],awnic:[105,1090],magure:[285,1090],magone:[390,1210],core42:[180,1280],cases:[265,1260],roadmap:[455,1090],
  dha:[1214,560],nabidh:[1120,735],eclaimlink:[1300,755],dha_pi:[1450,575],dha_hip:[1450,680],enaya:[1190,950],dubai_health:[1330,990],provider_acceptance:[1480,1000],insurer_tpa_networks:[1510,850],
  shjha:[1960,850],whi:[1770,360],eclaims:[1980,360],dubai_insurance:[1770,560],whi_network:[1980,560]
 };
@@ -259,7 +259,7 @@ const nodeIds=new Set(federalNodeIds);
 visibleEdges.forEach(e=>{nodeIds.add(e.from);nodeIds.add(e.to)});
 Object.entries(N).forEach(([id,n])=>{if(allowedNodeIds.has(id)&&(n.name+" "+n.group+" "+n.description).toLowerCase().includes(query))nodeIds.add(id)});
 visibleEdges.forEach(e=>{const a=N[e.from],b=N[e.to];if(!a||!b)return;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,sx=a.x+ux*(a.r+3),sy=a.y+uy*(a.r+3),ex=b.x-ux*(b.r+9),ey=b.y-uy*(b.r+9),bend=(Number(e.id.slice(1))%2?0.09:-0.09),cx=(sx+ex)/2-uy*d*bend,cy=(sy+ey)/2+ux*d*bend;const color=COLORS[e.type]||COLORS.capability;const path=el("path",{d:`M${sx},${sy} Q${cx},${cy} ${ex},${ey}`,class:"edge",stroke:color,"marker-end":`url(#arr-${e.type})`,"stroke-dasharray":e.status==="announced_planned"||e.status==="hypothesis_unverified"||e.status==="secondary_corroboration"?"7 6":"none",opacity:selectedEdge&&selectedEdge!==e.id?".18":1,tabindex:0,role:"button","aria-label":e.label});path.addEventListener("click",()=>showEdge(e.id));path.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();showEdge(e.id)}});if(selectedEdge===e.id){const lx=(sx+ex)/2-uy*14,ly=(sy+ey)/2+ux*14;el("text",{x:lx,y:ly,class:"edge-label",opacity:1},svg,e.label)}});
-Object.entries(N).forEach(([id,n])=>{if(!nodeIds.has(id))return;const g=el("g",{class:"node"+(selectedNode===id?" selected":""),transform:`translate(${n.x} ${n.y})`,tabindex:0,role:"button","aria-label":n.name});const fill=selectedNode===id?"#246b59":"#143f37";el("circle",{r:n.r,fill,stroke:selectedNode===id?"#fff":"#638278","stroke-width":selectedNode===id?3:1.4},g);const fs=n.r>62?18:n.r>48?15:13;el("text",{y:-3,"font-size":fs,"font-weight":650},g,n.name);el("text",{y:17,class:"sub"},g,n.sub);g.addEventListener("click",()=>showNode(id));g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();showNode(id)}})});
+Object.entries(N).forEach(([id,n])=>{if(!nodeIds.has(id))return;const g=el("g",{class:"node"+(selectedNode===id?" selected":""),transform:`translate(${n.x} ${n.y})`,tabindex:0,role:"button","aria-label":n.name});const fill=selectedNode===id?"#246b59":"#143f37";el("circle",{r:n.r,fill,stroke:selectedNode===id?"#fff":"#638278","stroke-width":selectedNode===id?3:1.4},g);const fs=n.name.length>21?9:n.name.length>15?11:n.r>62?18:n.r>48?15:13;el("text",{y:-3,"font-size":fs,"font-weight":650},g,n.name);el("text",{y:17,class:"sub"},g,n.sub);g.addEventListener("click",()=>showNode(id));g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();showNode(id)}})});
 document.getElementById("count").textContent=visibleEdges.length+" relationships · "+nodeIds.size+" entities";
 }
 function showNode(id){selectedNode=id;selectedEdge=null;render();const n=N[id],related=E.filter(e=>(e.from===id||e.to===id)&&statusVisible(e));let html=`<div class="meta">${n.group}</div><div class="detail"><h3>${n.name}</h3><div class="desc">${n.description}</div><span class="pill">${related.length} mapped relationships</span><div class="section-label">Connected relationships</div>`;related.forEach(e=>{const other=N[e.from===id?e.to:e.from];html+=`<div class="desc"><span class="statusdot ${e.status==="verified_activity"?"activity":e.status==="announced_planned"?"planned":e.status==="hypothesis_unverified"?"hypothesis":e.status==="secondary_corroboration"?"secondary":""}"></span><b>${e.label}</b><br>${e.from===id?"To":"From"}: ${other.name}<br><span style="color:#a5bdb4">${STATUS[e.status]}</span></div>`});html+="</div>";document.getElementById("detail").className="";document.getElementById("detail").innerHTML=html}
