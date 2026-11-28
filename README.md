@@ -2,7 +2,7 @@
 
 An independent, evidence-led research map of the organisations, infrastructure, data relationships and workflows shaping the UAE healthcare system's possible transition toward agent-orchestrated operations.
 
-**Live status:** Abu Dhabi Phase 1 financing and claims expansion / evidence registry v0.3  
+**Live status:** Abu Dhabi three-sub-bubble map / evidence registry v0.4  
 **Baseline date:** 28 November 2026  
 **Repository:** https://github.com/mohammedabdallahpharm-create/uae-agentic-healthcare-economy
 
@@ -28,19 +28,19 @@ The first version uses a single HTML/SVG application to preserve the interaction
 - Select an edge to inspect its description, evidence status and source.
 - Search and evidence-status filters are available.
 
-## Evidence registry v0.2
+## Evidence registry v0.4
 
-The first evidence expansion is stored separately from the visualisation:
+The evidence registry is stored separately from the visualisation:
 
-**File:** `evidence/registry-v0.3.json`
+**File:** `evidence/registry-v0.4.json`
 
-- 29 source records
-- 20 system entities / actor classes
-- 28 documented relationships
+- 32 source records
+- 22 system entities / actor classes
+- 32 documented relationships
 - Expanded open research questions
 - Source publication dates (where known), access date, source type, evidence scope and limitations
 - Explicit distinction between verified operational relationships and regulatory/verified activity
-- Abu Dhabi visual map now includes Shafafiya, Daman, Thiqa, PureHealth, payer / TPA / provider actor classes and DoH claims rules
+- Abu Dhabi is organised into three connected sub-bubbles: Clinical & Population Health; Insurance & Claims; AI & Orchestration.\n- Adds SEHA, Daman Healthcare Solutions, PureHealth ownership links and facility-level Malaffi connection relationships.
 
 The expansion focuses on national and emirate-level health-information exchange and the payer-provider transaction layer:
 
