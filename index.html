@@ -193,14 +193,14 @@ const emirates=[
 ];
 emirates.forEach((r,i)=>{
  el("circle",{cx:r.x,cy:r.y,r:75,fill:"#0d302b",stroke:"#638278","stroke-width":1.2,"stroke-dasharray":"4 5",opacity:.55});
- el("text",{x:r.x,y:r.y+4,"text-anchor":"middle","font-size":10,"font-weight":700,fill:"#dcebe4"},svg,r.label);
+ el("text",{x:r.x,y:r.y-57,"text-anchor":"middle","font-size":9,"font-weight":700,fill:"#dcebe4"},svg,r.label);
 });
 // Positions retain a shared federal layer and cluster emirate-specific actors without assigning cross-emirate entities to a single jurisdiction.
 const POS={
  mohap:[150,145],policy:[350,145],ai_office:[560,145],siemens:[760,145],cbu:[980,145],insurer_register:[1190,145],tpa_register:[1400,145],
- doh:[110,470],m42:[350,470],adhds:[140,640],malaffi:[340,820],ossi:[555,650],azure:[620,960],physicians:[120,1040],awnic:[500,1100],magure:[330,1150],magone:[680,1080],core42:[680,950],cases:[680,820],
+ doh:[180,480],m42:[350,470],adhds:[140,640],malaffi:[340,820],ossi:[555,650],azure:[620,960],physicians:[120,1040],awnic:[500,1100],magure:[330,1150],magone:[680,1080],core42:[680,950],cases:[680,820],
  dha:[930,500],nabidh:[1050,660],dha_pi:[900,840],dha_hip:[1100,970],dubai_health:[900,1090],provider_acceptance:[1160,1080],insurer_tpa_networks:[1120,810],
- ehs:[1600,145],shjha:[1320,600],whi:[1435,800],eclaims:[1510,970],doh_authorised:[120,600]
+ ehs:[1600,145],shjha:[1320,620],whi:[1435,800],eclaims:[1510,970],doh_authorised:[120,600]
 };
 Object.entries(POS).forEach(([id,p])=>{if(N[id]){N[id].x=p[0];N[id].y=p[1];}});
 const visibleEdges=E.filter(e=>statusVisible(e)&&searchVisible(e));
