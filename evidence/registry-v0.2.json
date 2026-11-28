@@ -546,28 +546,28 @@
       "id": "REL011",
       "from": "ENT010",
       "to": "ENT011",
-      "type": "claims_administration_contractual",
+      "type": "regulatory_permitted_administration",
       "status": "verified_activity",
       "evidence": [
         "S015",
         "S016",
         "S019"
       ],
-      "description": "Federal rules provide for registered TPAs to administer health insurance business; Abu Dhabi law permits insurers to contract TPAs and makes insurer and TPA jointly liable for insurer obligations under the cited provisions.",
-      "limits": "Legal permission does not prove a particular insurer has appointed a particular TPA; specific contracts and service scopes require evidence."
+      "description": "Federal rules establish a registration framework for TPAs; Abu Dhabi law permits an insurer to contract a TPA and provides for joint liability for insurer obligations under the cited provisions. This is a legally permitted operating model, not evidence of a specific executed insurer–TPA contract.",
+      "limits": "No named insurer–TPA contract is asserted. Specific appointments, service scopes and delegated authorities require contract- or company-specific evidence."
     },
     {
       "id": "REL012",
       "from": "ENT011",
       "to": "ENT012",
-      "type": "claims_network_administration",
+      "type": "regulatory_defined_provider_interface",
       "status": "verified_activity",
       "evidence": [
         "S017",
         "S019"
       ],
-      "description": "Regulatory rules describe TPA obligations in relation to provider agreements and claims administration/payment handling.",
-      "limits": "This is a regulatory role description, not proof of any named TPA's provider network or authority to make every clinical/coverage decision."
+      "description": "Regulatory rules describe TPA obligations in relation to provider agreements and claims administration/payment handling, establishing a regulated interface between the actor classes.",
+      "limits": "This is a regulatory role description, not proof of any named TPA's provider network or authority to make every clinical or coverage decision."
     },
     {
       "id": "REL013",
