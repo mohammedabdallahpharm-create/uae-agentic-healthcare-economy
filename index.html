@@ -45,10 +45,17 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1700px;margin:aut
   <div class="key"><span class="swatch" style="background:var(--gold)"></span> Workflow / orchestration</div><br>
   <div class="key"><span class="swatch" style="background:var(--rose)"></span> Governance / policy</div>
   <div class="legend"><span class="key"><span class="dash"></span> Announced / planned / unverified</span></div>
-  <div class="method"><b>Method note</b><br>Node size is a visual grouping aid only; it does not represent market share, valuation or influence. Solid edges indicate a relationship supported by the cited public source, not necessarily a direct contract or unrestricted data access. Evidence status applies to the specific relationship, not to the organisation as a whole.</div>
+  <div class="method"><b>How to read this map</b><br>
+<b>1. Federal registration ≠ emirate authorisation.</b> CBUAE registration is separate from DHA / DoH local health-insurance permissions.<br>
+<b>2. DHA PI ≠ every DHA HIP.</b> Participating Insurer is a narrower designation; the current full HIP / TPA roster is not yet extracted here.<br>
+<b>3. TPA registration ≠ insurer contract.</b> A named payer–TPA link needs plan-specific evidence; one insurer may use multiple networks.<br>
+<b>4. Provider acceptance ≠ universal coverage.</b> Acceptance varies by plan, facility, tier and service.<br>
+<b>5. Data exchange ≠ adjudication ≠ agentic orchestration.</b> HIE and claims-exchange platforms move information; they do not automatically make coverage decisions or autonomously run cross-entity workflows.<br>
+<b>Lines:</b> solid = supported operational relationship / documented activity; dashed = announced, planned, secondary-sourced or otherwise requiring confirmation. Click each line for its exact status and limitation.<br>
+<b>Bubble size:</b> represents the amount of mapped information, not market share, valuation or influence. Regional groupings do not imply identical legal jurisdiction.</div>
  </aside>
 </div>
-<div class="footer"><span>Independent research project · Public-source evidence only</span><span>Version 0.2 · Regional layout · Evidence relationships preserved</span></div>
+<div class="footer"><span>Independent research project · Public-source evidence only</span><span>Version 1.1 · Geographic bubble clusters · Evidence distinctions explicit</span></div>
 </div>
 <script>
 const NS="http://www.w3.org/2000/svg";
@@ -78,6 +85,15 @@ const SOURCES={
  malaffi:{name:"Malaffi — AI Physician Assistant integrated into Malaffi",date:"10 Nov 2026",url:"https://www.malaffi.ae/abu-dhabi-integrates-ai-physician-assistant-into-malaffi-to-support-physicians-and-enable-more-time-for-patient-care/",type:"Platform operator announcement"},
  mohap:{name:"MoHAP — National Policy for Smart Health Services and AI",date:"26 Nov 2026",url:"https://mohap.gov.ae/en/w/mohap-launches-new-initiatives-to-advance-healthcare-services-through-innovation-and-agentic-ai",type:"Government policy announcement"},
  ehs:{name:"WAM — UAE AI Office, EHS and Siemens agentic AI training",date:"2 Nov 2026",url:"https://www.wam.ae/en/article/c31xc7f-uae-office-organises-specialised-training",type:"Government news agency"}
+ ,
+ cbuae:{name:"CBUAE — Insurance Entities Register (October 2026)",date:"Oct 2026",url:"https://centralbank.ae/en/licensing/",type:"Federal regulatory register"},
+ dha:{name:"DHA — Health Insurance Permit Services",date:"Accessed 28 Nov 2026",url:"https://dha.gov.ae/en/healthInsurance/healthInsurancePermitServices",type:"Emirate regulatory service"},
+ dohlist:{name:"DoH — Lists & Tools: authorised insurers and TPAs",date:"Accessed 28 Nov 2026",url:"https://www.doh.gov.ae/en/resources",type:"Regulator list index; roster names not extracted"},
+ dubaihealth:{name:"Dubai Health — Insurance Partners",date:"Updated 27 Nov 2026",url:"https://dubaihealth.ae/",type:"Provider-published partner pages"},
+ networks:{name:"Medicalinsurance.ae — UAE insurer network listings",date:"Read 12 Nov 2026",url:"https://medicalinsurance.ae/",type:"Secondary synthesis of published network files"},
+ shj:{name:"Sharjah Health Authority — official services",date:"Accessed 28 Nov 2026",url:"https://sha.gov.ae/",type:"Local health authority"},
+ whi:{name:"MoHRE — Workers Health Insurance scheme",date:"2025–2026",url:"https://www.mohre.gov.ae/",type:"Federal scheme information"},
+ eclaims:{name:"MoHAP — Riayati E-Claims Post Office",date:"Page last updated Oct 2024",url:"https://mohap.gov.ae/en/riayati/e-claims-post-office",type:"Official platform description"}
 };
 const N={
  mohap:{x:260,y:135,r:55,name:"MoHAP",sub:"Federal health policy",group:"Government & regulation",description:"Federal Ministry of Health and Prevention. Announced the National Policy for the Promotion of Smart Health Services and AI in the Health Sector on 26 November 2026. Its 50% agentic-AI deployment figure is a two-year target, not an achieved result."},
@@ -98,6 +114,21 @@ const N={
  cases:{x:700,y:850,r:58,name:"Case operations",sub:"Insurer workflow",group:"Insurance & finance",description:"Operational workflow in Al Wathba Insurance: agents read, classify, enrich and route customer cases, assemble case histories and surface next-best actions. Consequential decisions remain with Al Wathba professionals."},
  physicians:{x:470,y:1050,r:49,name:"Abu Dhabi physicians",sub:"Authorised users",group:"Clinical workforce",description:"Malaffi's AI Physician Assistant is available to physicians in Abu Dhabi. Access to patient information remains subject to approved permissions and data-protection requirements; physicians retain clinical assessment and decision responsibility."},
  roadmap:{x:205,y:900,r:46,name:"Next-wave roadmap",sub:"Subject to approval",group:"Announced future use cases",description:"Al Wathba and Magure describe a planned roadmap that may include an employee private assistant, medical-underwriting support, first-notice-of-loss triage and accounts-receivable/payable automation, subject to governance, risk and deployment approvals."}
+ ,
+ cbu:{x:0,y:0,r:55,name:"CBUAE",sub:"Federal insurance register",group:"Federal regulation",description:"The Central Bank's October 2026 register contains 54 insurer entries and 17 TPA entries. This is federal registration evidence. It does not by itself prove emirate-specific health-insurance authorisation, an active health product, a provider network or an insurer–TPA contract."},
+ insurer_register:{x:0,y:0,r:48,name:"54 insurers",sub:"CBUAE · Oct 2026",group:"Federal register",description:"54 insurer entries in the October 2026 CBUAE register. The register includes different insurer categories; registration is not equivalent to permission to sell every health product in every emirate."},
+ tpa_register:{x:0,y:0,r:48,name:"17 TPAs",sub:"CBUAE · Oct 2026",group:"Federal register",description:"17 TPA entries in the October 2026 CBUAE register. Federal TPA registration does not replace the applicable emirate health-authority requirements and does not establish a named insurer–TPA relationship."},
+ dha:{x:0,y:0,r:55,name:"DHA",sub:"Dubai health regulator",group:"Dubai regulation",description:"Dubai Health Authority regulates health services and operates an emirate-specific health-insurance permit framework. A current live permit service exists, but the full current HIP/TPA roster was not extractable in this research pass."},
+ nabidh:{x:0,y:0,r:55,name:"NABIDH",sub:"Dubai health information exchange",group:"Dubai data infrastructure",description:"Dubai's health information exchange supports secure exchange of patient health information. HIE connectivity is not claims adjudication, insurer contracting or agentic orchestration."},
+ dha_pi:{x:0,y:0,r:52,name:"DHA PI list",sub:"20 participating insurers",group:"Dubai insurance authorisation",description:"The accessible Participating Insurers list contained 20 entries and showed a last-modified date of 25 March 2026. Companies reapply every November; the post-November 2026 outcome is not verified. PI is a narrower designation, not synonymous with every DHA Health Insurance Permit."},
+ dha_hip:{x:0,y:0,r:52,name:"DHA HIP roster",sub:"Current names not extracted",group:"Dubai insurance authorisation",description:"DHA's current permit service covers health insurers, participating insurers, intermediaries and TPAs. The currently accessible page did not expose the live roster names. The older insurer/TPA lists dated 2015 are archival and must not be presented as current."},
+ doh_authorised:{x:0,y:0,r:52,name:"DoH authorised lists",sub:"Insurers & TPAs · names pending",group:"Abu Dhabi insurance authorisation",description:"DoH's official Lists & Tools page advertises authorised insurance-provider and authorised-TPA lists. The roster names were not exposed by the accessible page extraction. Do not infer DoH authorisation from CBUAE registration or provider acceptance lists."},
+ shjha:{x:0,y:0,r:52,name:"Sharjah Health Authority",sub:"Local health regulator",group:"Northern Emirates regulation",description:"Sharjah has a local health authority with health-regulatory and health-insurance responsibilities. Do not generalise this authority's jurisdiction to Ajman, UAQ, Ras Al Khaimah or Fujairah."},
+ whi:{x:0,y:0,r:56,name:"Workers Health Insurance",sub:"Five Northern Emirates",group:"Insurance financing",description:"Federal mandatory health-insurance scheme for private-sector employees and domestic workers in Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah and Fujairah from 1 January 2025. Dubai Insurance reported selection as scheme manager on behalf of ten other insurers. This scheme-level management relationship is distinct from a universal insurer–TPA mapping."},
+ eclaims:{x:0,y:0,r:54,name:"E-Claims Post Office",sub:"Riayati · payer/provider exchange",group:"Claims transaction infrastructure",description:"Riayati component supporting exchange of eligibility, authorisations, claims, e-prescriptions and payer responses between providers and payers in the Northern Emirates. It is a transaction-exchange pathway, not proof that the platform adjudicates claims or determines payer liability."},
+ dubai_health:{x:0,y:0,r:53,name:"Dubai Health",sub:"Provider network evidence",group:"Healthcare delivery",description:"Dubai Health's published insurance-partner pages were updated 27 November 2026. The pages list a mixture of insurers, TPAs, schemes and assistance organisations. A partner listing is evidence of a published relationship/acceptance, not proof that every product is accepted at every facility."},
+ provider_acceptance:{x:0,y:0,r:52,name:"Provider acceptance",sub:"Facility / plan-specific",group:"Provider–payer relationship evidence",description:"Provider-published partner and acceptance lists provide evidence of network participation at the named provider or facility. They do not establish universal acceptance across every facility, product, tier or service; coverage and pre-authorisation may vary by plan."},
+ insurer_tpa_networks:{x:0,y:0,r:55,name:"Insurer–TPA networks",sub:"Plan-dependent examples",group:"Payer administration",description:"Published network material indicates that some insurers use more than one TPA depending on the product or network. The current inventory contains secondary-sourced pairings and older files requiring direct insurer confirmation. Do not draw one permanent TPA edge for an entire insurer."}
 };
 const E=[
  {id:"e1",from:"m42",to:"adhds",type:"ownership",status:"verified_operational",label:"M42 company",description:"ADHDS is identified as an M42 company. This establishes group affiliation, not unrestricted ownership of or access to every patient record.",sources:["malaffi"]},
@@ -116,6 +147,17 @@ const E=[
  {id:"e14",from:"awnic",to:"cases",type:"workflow",status:"verified_operational",label:"Live production workflow",description:"Al Wathba reports agentic AI live in production in case-management operations. Human professionals retain consequential decision authority.",sources:["awnic"]},
  {id:"e15",from:"malaffi",to:"physicians",type:"data",status:"verified_operational",label:"Authorised clinical access",description:"The AI Physician Assistant is available to physicians in Abu Dhabi to retrieve relevant patient information and summarise health histories, subject to approved access permissions and patient-data protections.",sources:["malaffi"]},
  {id:"e16",from:"awnic",to:"roadmap",type:"workflow",status:"announced_planned",label:"Future use cases",description:"The source describes additional use cases on the roadmap, including employee assistant, medical-underwriting support, FNOL triage and AR/AP automation. These are subject to governance, risk and deployment approvals and are not represented as live.",sources:["awnic"]}
+
+ {id:"e17",from:"cbu",to:"insurer_register",type:"governance",status:"verified_activity",label:"Federal insurer registration",description:"The October 2026 CBUAE register contains 54 insurer entries. Federal registration does not establish emirate-level health authorisation or a specific health network.",sources:["cbuae"]},
+ {id:"e18",from:"cbu",to:"tpa_register",type:"governance",status:"verified_activity",label:"Federal TPA registration",description:"The October 2026 CBUAE register contains 17 TPA entries. TPA registration is not proof of an insurer contract or operational claims administration for a named payer.",sources:["cbuae"]},
+ {id:"e19",from:"dha",to:"dha_pi",type:"governance",status:"verified_activity",label:"Participating Insurer designation",description:"The PI list is a narrower DHA designation. The accessible list had 20 entries and a 25 March 2026 modification date; the November 2026 reapplication outcome remains unverified.",sources:["dha"]},
+ {id:"e20",from:"dha",to:"dha_hip",type:"governance",status:"verified_activity",label:"Health Insurance Permit framework",description:"DHA's current permit service covers insurers, participating insurers, intermediaries and TPAs. Current live roster names were not extractable; the older 2015 lists are historical only.",sources:["dha"]},
+ {id:"e21",from:"doh",to:"doh_authorised",type:"governance",status:"verified_activity",label:"Authorised insurer / TPA lists",description:"DoH advertises official authorised insurer and TPA lists. Names were not extracted in this pass, so no individual entity is assigned DoH authorisation based only on the CBUAE register.",sources:["dohlist"]},
+ {id:"e22",from:"dha",to:"nabidh",type:"data",status:"verified_operational",label:"Dubai health information exchange",description:"NABIDH is Dubai's HIE. This is health-information exchange, not claims adjudication or proof of agentic workflow control.",sources:["dha"]},
+ {id:"e23",from:"dubai_health",to:"provider_acceptance",type:"workflow",status:"verified_activity",label:"Published partner / acceptance evidence",description:"Dubai Health publishes partner lists updated 27 November 2026. Lists are provider-specific evidence and include mixed actor types; they do not guarantee acceptance of all products at all facilities.",sources:["dubaihealth"]},
+ {id:"e24",from:"insurer_tpa_networks",to:"tpa_register",type:"workflow",status:"verified_activity",label:"Plan-dependent network examples",description:"Secondary synthesis of published insurer network material identifies multiple TPA/network pairings. These examples are not a complete contract register; some source files are old and require direct confirmation.",sources:["networks"]},
+ {id:"e25",from:"shjha",to:"whi",type:"governance",status:"verified_activity",label:"Sharjah local health-insurance role",description:"Sharjah Health Authority has local health-insurance responsibilities. The federal Workers Health Insurance scheme also spans four other Northern Emirates; this edge does not imply that SHA regulates those emirates.",sources:["shj","whi"]},
+ {id:"e26",from:"eclaims",to:"whi",type:"data",status:"verified_operational",label:"Northern Emirates claims exchange context",description:"E-Claims Post Office is a payer-provider transaction-exchange platform in the Northern Emirates. Do not infer that every WHI claim or all scheme administration is performed by the exchange.",sources:["eclaims","whi"]}
 ];
 
 let activeStatus="all",selectedNode=null,selectedEdge=null,query="";
@@ -124,37 +166,39 @@ function statusVisible(e){return activeStatus==="all"||e.status===activeStatus}
 function searchVisible(e){if(!query)return true;const a=N[e.from],b=N[e.to];return (a.name+" "+b.name+" "+e.label+" "+e.description+" "+e.type).toLowerCase().includes(query)}
 function render(){svg.innerHTML="";const defs=el("defs",{});Object.entries(COLORS).forEach(([k,c])=>{const m=el("marker",{id:"arr-"+k,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto",markerUnits:"userSpaceOnUse"},defs);el("path",{d:"M0 0 L10 5 L0 10 z",fill:c},m)});
 
+
+// Geographic clusters are visual groupings, not identical regulatory jurisdictions.
 const regions=[
- {x:30,y:28,w:1740,h:225,title:"FEDERAL & CROSS-EMIRATE LAYER",sub:"MoHAP · UAE AI Office · national policy · technology partners",fill:"#173e39"},
- {x:30,y:285,w:750,h:1030,title:"ABU DHABI",sub:"DoH · Malaffi · clinical AI · insurer case operations",fill:"#123b35"},
- {x:805,y:285,w:405,h:1030,title:"DUBAI",sub:"DHA / NABIDH not yet mapped in this project release",fill:"#153630"},
- {x:1235,y:285,w:535,h:1030,title:"NORTHERN EMIRATES",sub:"Five emirates shown separately · not one regulatory jurisdiction",fill:"#123b35"}
+ {cx:900,cy:145,rx:840,ry:112,title:"FEDERAL & CROSS-EMIRATE LAYER",sub:"CBUAE registration · MoHAP · UAE AI Office · national infrastructure · shared actors"},
+ {cx:430,cy:800,r:440,title:"ABU DHABI",sub:"DoH · Malaffi · Shafafiya · M42 / Ossi · payer and provider evidence"},
+ {cx:1040,cy:800,r:365,title:"DUBAI",sub:"DHA · PI / HIP distinction · NABIDH · provider acceptance evidence"},
+ {cx:1510,cy:800,r:420,title:"NORTHERN EMIRATES",sub:"Sharjah · Ajman · UAQ · RAK · Fujairah"}
 ];
-regions.forEach(r=>{
- el("rect",{x:r.x,y:r.y,width:r.w,height:r.h,rx:22,fill:r.fill,stroke:"#426b60","stroke-width":1.5,opacity:.72});
- el("text",{x:r.x+22,y:r.y+34,"font-size":16,"font-weight":750,"letter-spacing":2,fill:"#8fe0c6"},svg,r.title);
- el("text",{x:r.x+22,y:r.y+56,"font-size":10,fill:"#a5bdb4"},svg,r.sub);
+regions.forEach((r,i)=>{
+ if(i===0){el("ellipse",{cx:r.cx,cy:r.cy,rx:r.rx,ry:r.ry,fill:"#173e39",stroke:"#54766c","stroke-width":2,opacity:.42});}
+ else {el("circle",{cx:r.cx,cy:r.cy,r:r.r,fill:i===1?"#123b35":i===2?"#153630":"#123b35",stroke:"#426b60","stroke-width":2,opacity:.34});}
+ el("text",{x:i===0?70:r.cx,y:i===0?80:r.cy-r.r+42,"text-anchor":i===0?"start":"middle","font-size":i===0?16:18,"font-weight":750,"letter-spacing":2,fill:"#8fe0c6"},svg,r.title);
+ el("text",{x:i===0?70:r.cx,y:i===0?101:r.cy-r.r+64,"text-anchor":i===0?"start":"middle","font-size":10,fill:"#a5bdb4"},svg,r.sub);
 });
 const emirates=[
- {x:1265,y:590,w:220,h:145,title:"SHARJAH"},
- {x:1515,y:590,w:220,h:145,title:"AJMAN"},
- {x:1265,y:770,w:220,h:145,title:"UMM AL QUWAIN"},
- {x:1515,y:770,w:220,h:145,title:"RAS AL KHAIMAH"},
- {x:1390,y:950,w:220,h:145,title:"FUJAIRAH"}
+ {x:1350,y:600,label:"SHARJAH"},
+ {x:1580,y:600,label:"AJMAN"},
+ {x:1350,y:790,label:"UMM AL QUWAIN"},
+ {x:1580,y:790,label:"RAS AL KHAIMAH"},
+ {x:1465,y:990,label:"FUJAIRAH"}
 ];
-emirates.forEach(r=>{
- el("rect",{x:r.x,y:r.y,width:r.w,height:r.h,rx:14,fill:"#0d302b",stroke:"#54766c","stroke-dasharray":"5 5","stroke-width":1.2});
- el("text",{x:r.x+14,y:r.y+34,"font-size":12,"font-weight":700,fill:"#e7f2ed"},svg,r.title);
- el("text",{x:r.x+14,y:r.y+59,"font-size":9,fill:"#a5bdb4"},svg,"No emirate-specific agentic-AI");
- el("text",{x:r.x+14,y:r.y+74,"font-size":9,fill:"#a5bdb4"},svg,"deployment mapped in this release");
+emirates.forEach((r,i)=>{
+ el("circle",{cx:r.x,cy:r.y,r:75,fill:"#0d302b",stroke:"#638278","stroke-width":1.2,"stroke-dasharray":"4 5",opacity:.55});
+ el("text",{x:r.x,y:r.y+4,"text-anchor":"middle","font-size":10,"font-weight":700,fill:"#dcebe4"},svg,r.label);
 });
-el("text",{x:840,y:410,"font-size":13,"font-weight":700,fill:"#d6e5df"},svg,"NO DUBAI-SPECIFIC AGENTIC-AI");
-el("text",{x:840,y:430,"font-size":13,"font-weight":700,fill:"#d6e5df"},svg,"ACTOR / RELATIONSHIP MAPPED YET");
-el("text",{x:840,y:465,"font-size":11,fill:"#a5bdb4"},svg,"This is a project evidence gap,");
-el("text",{x:840,y:483,"font-size":11,fill:"#a5bdb4"},svg,"not evidence that none exist.");
-el("text",{x:1265,y:500,"font-size":10,fill:"#a5bdb4"},svg,"EHS is shown as a multi-emirate federal service actor;");
-el("text",{x:1265,y:516,"font-size":10,fill:"#a5bdb4"},svg,"no unsupported emirate-by-emirate allocation is inferred.");
-
+// Positions retain a shared federal layer and cluster emirate-specific actors without assigning cross-emirate entities to a single jurisdiction.
+const POS={
+ mohap:[150,145],policy:[350,145],ai_office:[560,145],siemens:[760,145],cbu:[980,145],insurer_register:[1190,145],tpa_register:[1400,145],
+ doh:[110,470],m42:[350,470],adhds:[120,680],malaffi:[350,820],ossi:[555,650],azure:[600,990],physicians:[110,1050],awnic:[600,1130],magure:[340,1170],magone:[790,1170],core42:[790,990],cases:[790,820],
+ dha:[900,480],nabidh:[1050,660],dha_pi:[900,840],dha_hip:[1100,1000],dubai_health:[900,1130],provider_acceptance:[1130,1160],insurer_tpa_networks:[1120,810],
+ ehs:[1510,430],shjha:[1320,650],whi:[1570,850],eclaims:[1370,1080],doh_authorised:[110,600]
+};
+Object.entries(POS).forEach(([id,p])=>{if(N[id]){N[id].x=p[0];N[id].y=p[1];}});
 const visibleEdges=E.filter(e=>statusVisible(e)&&searchVisible(e));
 const nodeIds=new Set();visibleEdges.forEach(e=>{nodeIds.add(e.from);nodeIds.add(e.to)});
 Object.entries(N).forEach(([id,n])=>{if((n.name+" "+n.group+" "+n.description).toLowerCase().includes(query))nodeIds.add(id)});
