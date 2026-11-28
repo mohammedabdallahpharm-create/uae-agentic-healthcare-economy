@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
   "project": "UAE Agent-Orchestrated Healthcare Economy",
-  "registry_version": "0.3",
+  "registry_version": "0.4",
   "baseline_date": "2026-11-28",
   "last_reviewed": "2026-11-28",
-  "scope_note": "Phase 1 Abu Dhabi financing and claims infrastructure expansion. Distinguishes clinical HIE, payer-provider transaction exchange, regulatory claims rules, programme management and insurer ownership. Not a complete authorised-entity roster and does not imply agentic orchestration.",
+  "scope_note": "Phase 2 Abu Dhabi sub-bubble restructuring and PureHealth clinical/insurance relationships. Distinguishes group ownership, clinical HIE participation, provider-level Malaffi connection prerequisites, payer-provider transaction exchange, claims administration activity and regulatory authorisation. Not a complete authorised-entity roster and does not imply agentic orchestration.",
   "evidence_status_definitions": {
     "verified_operational": "Public evidence describes an operating platform, transaction pathway, or established relationship.",
     "verified_activity": "A regulator, government body or organisation has issued a policy, standard, register or documented activity; this does not prove implementation by every affected actor.",
@@ -317,8 +317,8 @@
       "accessed": "2026-11-28",
       "source_type": "Consolidated financial statements",
       "url": "https://purehealth.ae/wp-content/uploads/2025/07/2025-ac-30-June-PHH-Consolidated-FS-English.pdf",
-      "evidence_scope": "Identifies Daman as a wholly owned subsidiary of PureHealth.",
-      "limitations": "Group ownership does not prove centralised operational control of claims decisions or data."
+      "evidence_scope": "Identifies Daman as a wholly owned subsidiary of PureHealth and Daman Healthcare Solutions LLC as a 100%-owned subsidiary of Daman, with principal activity described as management of health insurance claims (TPA).",
+      "limitations": "Corporate ownership and principal activity do not establish current DoH TPA authorisation, delegated scope, active third-party contracts or centralised claims decision-making."
     },
     {
       "id": "S029",
@@ -330,6 +330,39 @@
       "url": "https://www.damanhealth.ae/wp-content/uploads/2023/12/Thiqa-Coverage-for-Assisted-Reproductive-Treatment-Services-External.pdf",
       "evidence_scope": "Explicitly identifies Thiqa plans as administered by Daman.",
       "limitations": "Document covers a specific treatment policy and is not a complete description of all Thiqa administration."
+    },
+    {
+      "id": "S030",
+      "title": "PureHealth — Integrated Report 2025",
+      "publisher": "PureHealth",
+      "published": "2026",
+      "accessed": "2026-11-28",
+      "source_type": "Integrated annual report",
+      "url": "https://purehealth.ae/wp-content/uploads/2026/03/PureHealth_Integrated-Annual-Report_2025_EN.pdf",
+      "evidence_scope": "Lists Daman and SEHA as wholly owned operating subsidiaries of PureHealth.",
+      "limitations": "Group ownership does not prove centralised operational control, data access or control of individual claims decisions."
+    },
+    {
+      "id": "S031",
+      "title": "Malaffi — Facilities Required to Connect",
+      "publisher": "Malaffi / Abu Dhabi Health Data Services",
+      "published": null,
+      "accessed": "2026-11-28",
+      "source_type": "Official facility connection requirements",
+      "url": "https://www.malaffi.ae/providers/facilities-required-to-connect/",
+      "evidence_scope": "All licensed DoH healthcare facilities, except specified exemptions, are required to connect to Malaffi; facilities with agreements with Daman cannot submit claims until connection is complete.",
+      "limitations": "Defines a facility-level requirement and claims-submission prerequisite; does not prove every named provider's live connection or establish a direct Daman-to-Malaffi data integration."
+    },
+    {
+      "id": "S032",
+      "title": "Malaffi — Connected Pharmacies",
+      "publisher": "Malaffi",
+      "published": "2024-08-01",
+      "accessed": "2026-11-28",
+      "source_type": "Official connected-facility list",
+      "url": "https://www.malaffi.ae/connected-pharmacies/",
+      "evidence_scope": "The connected-pharmacies list includes a SEHA entry using Cerner; page last updated 1 August 2024.",
+      "limitations": "This is dated and pharmacy-level evidence, not a current complete list of SEHA facilities or all SEHA clinical data feeds."
     }
   ],
   "entities": [
@@ -568,6 +601,28 @@
         "S026"
       ],
       "notes": "Regulatory framework for approved providers and payers; not a payer-specific adjudication engine."
+    },
+    {
+      "id": "ENT021",
+      "name": "Abu Dhabi Health Services Company (SEHA)",
+      "category": "healthcare_provider_group",
+      "jurisdiction": "Abu Dhabi",
+      "evidence": [
+        "S030",
+        "S031",
+        "S032"
+      ],
+      "notes": "Wholly owned operating subsidiary of PureHealth. DoH-licensed SEHA facilities fall within Malaffi connection requirements where in scope; Malaffi's connected-pharmacies list includes a SEHA entry but is dated 1 August 2024 and is not a complete current facility roster."
+    },
+    {
+      "id": "ENT022",
+      "name": "Daman Healthcare Solutions LLC",
+      "category": "claims_administrator_subsidiary",
+      "jurisdiction": "UAE / Abu Dhabi",
+      "evidence": [
+        "S028"
+      ],
+      "notes": "100%-owned subsidiary of Daman; 2025 consolidated statements describe its principal activity as management of health insurance claims (TPA). Current DoH TPA authorisation and active delegated claims scope remain unverified."
     }
   ],
   "relationships": [
@@ -915,6 +970,55 @@
       ],
       "description": "DoH claims rules and the mandatory tariff define standardised coding, reporting and reimbursement requirements for participating providers.",
       "limits": "Does not establish each provider's system implementation or payer contract terms."
+    },
+    {
+      "id": "REL029",
+      "from": "ENT016",
+      "to": "ENT021",
+      "type": "group_ownership",
+      "status": "verified_operational",
+      "evidence": [
+        "S030"
+      ],
+      "description": "PureHealth's 2025 Integrated Report identifies SEHA as a wholly owned operating subsidiary.",
+      "limits": "Ownership does not establish direct clinical data integration, shared records access or centralised operational control."
+    },
+    {
+      "id": "REL030",
+      "from": "ENT021",
+      "to": "ENT006",
+      "type": "provider_hie_connection",
+      "status": "verified_activity",
+      "evidence": [
+        "S031",
+        "S032"
+      ],
+      "description": "SEHA facilities that hold in-scope DoH licences fall within the Malaffi connection requirement; Malaffi's connected-pharmacies list also contains a SEHA entry using Cerner.",
+      "limits": "The connected-pharmacies list is dated August 2024 and is not a complete current list of SEHA facilities or proof that every facility contributes every data set."
+    },
+    {
+      "id": "REL031",
+      "from": "ENT014",
+      "to": "ENT022",
+      "type": "subsidiary_ownership",
+      "status": "verified_operational",
+      "evidence": [
+        "S028"
+      ],
+      "description": "Daman's 2025 consolidated financial statements identify Daman Healthcare Solutions LLC as a 100%-owned subsidiary with principal activity described as health-insurance claims management (TPA).",
+      "limits": "Current DoH TPA authorisation, delegated authority and active external client contracts have not been verified."
+    },
+    {
+      "id": "REL032",
+      "from": "ENT012",
+      "to": "ENT006",
+      "type": "claims_submission_prerequisite",
+      "status": "verified_activity",
+      "evidence": [
+        "S031"
+      ],
+      "description": "Malaffi states that facilities with agreements with Daman cannot submit claims until they complete connection to Malaffi.",
+      "limits": "Applies to the relevant Daman-contracted facilities; does not prove a direct Daman-to-Malaffi integration or identify all affected facilities."
     }
   ],
   "open_questions": [
@@ -940,6 +1044,8 @@
     "Phase 1 visual map adds Shafafiya, payer/provider/TPA actor classes, DoH claims rules, and Daman–Thiqa–PureHealth relationships.",
     "Named DoH-authorised insurer and TPA rosters remain pending; generic actor classes are not named authorised entities.",
     "No Shafafiya-to-Malaffi integration is asserted: Malaffi is clinical HIE; Shafafiya is payer-provider transaction/claims-data exchange.",
-    "No claims-adjudication agent is inferred from claims exchange or regulatory rules."
+    "No claims-adjudication agent is inferred from claims exchange or regulatory rules.",
+    "Abu Dhabi map reorganised into three visual sub-bubbles: Clinical & Population Health; Insurance & Claims; AI & Orchestration. Cross-bubble edges remain visible.",
+    "PureHealth→SEHA ownership, SEHA facility-level Malaffi connection context, Daman→Daman Healthcare Solutions ownership, and the Daman-contracted facility Malaffi claims prerequisite are separately modelled. No direct Malaffi↔Shafafiya integration is asserted."
   ]
 }
