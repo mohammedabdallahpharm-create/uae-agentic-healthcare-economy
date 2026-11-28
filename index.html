@@ -63,23 +63,19 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1700px;margin:aut
 const NS="http://www.w3.org/2000/svg";
 const svg=document.getElementById("map");
 const BASE_VIEW={x:0,y:0,w:1800,h:1350};
-let zoom=1,viewCenter={x:900,y:675};
-function applyZoom(next,anchor=viewCenter){
- const old=svg.viewBox.baseVal;
- const oldX=old.x,oldY=old.y,oldW=old.width,oldH=old.height;
+let zoom=0.75,viewCenter={x:900,y:675};
+function applyZoom(next){
  zoom=Math.max(0.25,Math.min(3.5,next));
  const newW=BASE_VIEW.w/zoom,newH=BASE_VIEW.h/zoom;
- const px=(anchor.x-oldX)/oldW,py=(anchor.y-oldY)/oldH;
- const newX=anchor.x-px*newW,newY=anchor.y-py*newH;
+ const newX=viewCenter.x-newW/2,newY=viewCenter.y-newH/2;
  svg.setAttribute("viewBox",newX+" "+newY+" "+newW+" "+newH);
- viewCenter={x:newX+newW/2,y:newY+newH/2};
- document.getElementById("zoomLevel").textContent=Math.round(zoom*100)+"%";document.getElementById("zoomSlider").value=Math.round(zoom*100);
+ document.getElementById("zoomLevel").textContent=Math.round(zoom*100)+"%";
 }
-function zoomAtCenter(factor){applyZoom(zoom*factor,viewCenter)}
-document.getElementById("zoomSlider").addEventListener("input",ev=>applyZoom(Number(ev.target.value)/100,viewCenter));document.getElementById("zoomIn").addEventListener("click",()=>zoomAtCenter(1.25));
+function zoomAtCenter(factor){applyZoom(zoom*factor)}
+document.getElementById("zoomIn").addEventListener("click",()=>zoomAtCenter(1.25));
 document.getElementById("zoomOut").addEventListener("click",()=>zoomAtCenter(0.8));
-document.getElementById("zoomReset").addEventListener("click",()=>{zoom=1;viewCenter={x:900,y:675};svg.setAttribute("viewBox","0 0 1800 1350");document.getElementById("zoomLevel").textContent="100%";document.getElementById("zoomSlider").value=100});
-
+document.getElementById("zoomReset").addEventListener("click",()=>{viewCenter={x:900,y:675};applyZoom(1)});
+applyZoom(zoom);
 const COLORS={data:"#45d6b0",technology:"#63b8e8",ownership:"#b9a0f5",workflow:"#f0c46c",governance:"#ee8c9d",capability:"#a9b7b1"};
 const STATUS={verified_operational:"Verified operational",verified_activity:"Verified activity",announced_planned:"Announced / planned",hypothesis_unverified:"Hypothesis / unverified",secondary_corroboration:"Secondary corroboration"};
 const SOURCES={
@@ -148,7 +144,7 @@ const E=[
  {id:"e13",from:"magone",to:"cases",type:"workflow",status:"verified_operational",label:"Orchestrates case agents",description:"MagOneAI provides the orchestration and governance platform for agents performing case reading, classification, enrichment, routing and next-best-action support.",sources:["awnic"]},
  {id:"e14",from:"awnic",to:"cases",type:"workflow",status:"verified_operational",label:"Live production workflow",description:"Al Wathba reports agentic AI live in production in case-management operations. Human professionals retain consequential decision authority.",sources:["awnic"]},
  {id:"e15",from:"malaffi",to:"physicians",type:"data",status:"verified_operational",label:"Authorised clinical access",description:"The AI Physician Assistant is available to physicians in Abu Dhabi to retrieve relevant patient information and summarise health histories, subject to approved access permissions and patient-data protections.",sources:["malaffi"]},
- {id:"e16",from:"awnic",to:"roadmap",type:"workflow",status:"announced_planned",label:"Future use cases",description:"The source describes additional use cases on the roadmap, including employee assistant, medical-underwriting support, FNOL triage and AR/AP automation. These are subject to governance, risk and deployment approvals and are not represented as live.",sources:["awnic"]}
+ {id:"e16",from:"awnic",to:"roadmap",type:"workflow",status:"announced_planned",label:"Future use cases",description:"The source describes additional use cases on the roadmap, including employee assistant, medical-underwriting support, FNOL triage and AR/AP automation. These are subject to governance, risk and deployment approvals and are not represented as live.",sources:["awnic"]},
 
  {id:"e17",from:"cbu",to:"insurer_register",type:"governance",status:"verified_activity",label:"Federal insurer registration",description:"The October 2026 CBUAE register contains 54 insurer entries. Federal registration does not establish emirate-level health authorisation or a specific health network.",sources:["cbuae"]},
  {id:"e18",from:"cbu",to:"tpa_register",type:"governance",status:"verified_activity",label:"Federal TPA registration",description:"The October 2026 CBUAE register contains 17 TPA entries. TPA registration is not proof of an insurer contract or operational claims administration for a named payer.",sources:["cbuae"]},
