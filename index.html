@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b2926">
+<title>UAE Agent-Orchestrated Healthcare Economy</title>
+<style>
+:root{color-scheme:dark;--bg:#0b2926;--panel:#103832;--panel2:#16453d;--ink:#edf5f1;--muted:#a5bdb4;--line:#31584f;--mint:#45d6b0;--blue:#63b8e8;--gold:#f0c46c;--violet:#b9a0f5;--rose:#ee8c9d;--grey:#a9b7b1}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1700px;margin:auto;padding:22px 24px 30px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:18px}.eyebrow{color:var(--mint);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:clamp(24px,3vw,39px);line-height:1.08;margin:8px 0}.subtitle{color:var(--muted);font-size:14px;max-width:760px;line-height:1.5}.stamp{border:1px solid #477168;border-radius:12px;padding:10px 13px;color:var(--muted);font-size:11px;white-space:nowrap}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:18px 0}.search{background:#0f3933;border:1px solid #42665d;color:var(--ink);border-radius:9px;padding:10px 12px;min-width:220px;flex:1;max-width:360px;outline:none}.search:focus{border-color:var(--mint)}.filter{border:1px solid #42665d;background:#103832;color:var(--muted);border-radius:9px;padding:9px 12px;font-size:12px}.filter.active{background:#1b594c;border-color:var(--mint);color:#fff}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:stretch}.mapbox{position:relative;min-width:0;border:1px solid #31584f;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 45% 45%,#17473f 0%,#0d302b 68%);min-height:650px}.mapbox svg{display:block;width:100%;height:auto;min-height:650px}.side{background:#103832;border:1px solid #31584f;border-radius:16px;padding:17px;min-height:650px}.side h2{font-size:17px;margin:0 0 6px}.side .hint{color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:15px}.detail{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.detail h3{font-size:16px;margin:0 0 5px}.meta{color:var(--muted);font-size:11px;letter-spacing:.4px;text-transform:uppercase}.desc{font-size:13px;line-height:1.55;color:#d4e3dc;margin:9px 0}.pill{display:inline-block;border:1px solid #54776d;border-radius:20px;padding:4px 8px;font-size:10px;color:#d4e3dc;margin:3px 3px 3px 0}.source{display:block;color:#8fd9c4;font-size:12px;line-height:1.45;text-decoration:none;margin:9px 0}.source:hover{text-decoration:underline}.empty{color:var(--muted);font-size:12px;line-height:1.5;padding:12px;background:#0c302b;border-radius:9px}.legend{display:flex;flex-wrap:wrap;gap:12px;padding:12px 2px 0;color:var(--muted);font-size:11px}.key{display:inline-flex;align-items:center;gap:6px}.swatch{width:23px;height:3px;border-radius:4px}.dash{width:23px;border-top:2px dashed var(--grey)}.node{cursor:pointer}.node circle{transition:stroke .15s,fill .15s}.node:hover circle,.node.selected circle{stroke:#fff;stroke-width:3}.node text{pointer-events:none;fill:#f1f6f3;text-anchor:middle}.node .sub{fill:#a9c2b8;font-size:10px}.edge{fill:none;stroke-width:2.3;opacity:.82}.edge:hover{opacity:1;stroke-width:3.4}.edge-label{fill:#d6e5df;font-size:10px;text-anchor:middle;paint-order:stroke;stroke:#0d302b;stroke-width:4px;stroke-linejoin:round}.map-note{position:absolute;bottom:12px;left:14px;color:#9fb9af;font-size:10px;background:#0b2926c9;padding:6px 8px;border-radius:6px}.count{color:var(--muted);font-size:11px;margin-left:auto}.statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--mint)}.statusdot.activity{background:var(--blue)}.statusdot.planned{background:var(--gold)}.statusdot.hypothesis{background:var(--rose)}.section-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mint);margin:17px 0 7px}.method{border-top:1px solid var(--line);margin-top:18px;padding-top:13px;color:var(--muted);font-size:11px;line-height:1.55}.footer{display:flex;justify-content:space-between;gap:12px;color:#8ea99f;font-size:10px;margin-top:14px;flex-wrap:wrap}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.side{min-height:0}.mapbox,.mapbox svg{min-height:560px}.top{flex-direction:column}.stamp{white-space:normal}}
+@media(max-width:600px){.app{padding:16px 12px 24px}.mapbox{overflow-x:auto}.mapbox svg{width:900px;max-width:none;min-height:560px}.search{max-width:none;flex-basis:100%}.stamp{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div><div class="eyebrow">Evidence-led ecosystem intelligence · UAE</div><h1>UAE Agent-Orchestrated<br>Healthcare Economy</h1><div class="subtitle">A living map of the organisations, infrastructure, data relationships and workflows shaping the possible transition toward agent-orchestrated healthcare. A connection is not assumed to mean autonomous execution.</div></div>
+ <div class="stamp">INITIAL MAP · 28 NOV 2026<br>Research baseline · v0.1</div>
+</header>
+<div class="toolbar">
+ <input id="search" class="search" type="search" placeholder="Search organisations or relationships…" aria-label="Search map">
+ <button class="filter active" data-status="all">All evidence</button>
+ <button class="filter" data-status="verified_operational">Operational</button>
+ <button class="filter" data-status="verified_activity">Verified activity</button>
+ <button class="filter" data-status="announced_planned">Announced / planned</button>
+ <button class="filter" data-status="hypothesis_unverified">Hypothesis</button>
+ <span class="count" id="count"></span>
+</div>
+<div class="layout">
+ <main class="mapbox">
+  <svg id="map" viewBox="0 0 1400 900" role="img" aria-label="Interactive network map of UAE agent-orchestrated healthcare economy"></svg>
+  <div class="map-note">Select a node or connection to inspect its evidence · Scroll horizontally on smaller screens</div>
+ </main>
+ <aside class="side">
+  <h2>Map intelligence</h2>
+  <div class="hint">The first release maps selected public-evidence examples, not the complete UAE healthcare market. Select any node or line to inspect the underlying relationship.</div>
+  <div id="detail" class="empty">Choose an organisation or connection on the map. Evidence records and source limitations will appear here.</div>
+  <div class="section-label">Relationship key</div>
+  <div class="key"><span class="swatch" style="background:var(--mint)"></span> Data / information exchange</div><br>
+  <div class="key"><span class="swatch" style="background:var(--blue)"></span> Technology / platform</div><br>
+  <div class="key"><span class="swatch" style="background:var(--violet)"></span> Ownership / operation</div><br>
+  <div class="key"><span class="swatch" style="background:var(--gold)"></span> Workflow / orchestration</div><br>
+  <div class="key"><span class="swatch" style="background:var(--rose)"></span> Governance / policy</div>
+  <div class="legend"><span class="key"><span class="dash"></span> Announced / planned / unverified</span></div>
+  <div class="method"><b>Method note</b><br>Node size is a visual grouping aid only; it does not represent market share, valuation or influence. Solid edges indicate a relationship supported by the cited public source, not necessarily a direct contract or unrestricted data access. Evidence status applies to the specific relationship, not to the organisation as a whole.</div>
+ </aside>
+</div>
+<div class="footer"><span>Independent research project · Public-source evidence only</span><span>Version 0.1 · Data and rendering are separated in the source file for future expansion</span></div>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg";
+const svg=document.getElementById("map");
+const COLORS={data:"#45d6b0",technology:"#63b8e8",ownership:"#b9a0f5",workflow:"#f0c46c",governance:"#ee8c9d",capability:"#a9b7b1"};
+const STATUS={verified_operational:"Verified operational",verified_activity:"Verified activity",announced_planned:"Announced / planned",hypothesis_unverified:"Hypothesis / unverified"};
+const SOURCES={
+ awnic:{name:"Core42 — Al Wathba Insurance goes live with Agentic AI",date:"16 Nov 2026",url:"https://www.core42.ai/resources/news/al-wathba-insurance-goes-live-with-agentic-ai-powered-by-core42-compass",type:"Company / vendor announcement"},
+ malaffi:{name:"Malaffi — AI Physician Assistant integrated into Malaffi",date:"10 Nov 2026",url:"https://www.malaffi.ae/abu-dhabi-integrates-ai-physician-assistant-into-malaffi-to-support-physicians-and-enable-more-time-for-patient-care/",type:"Platform operator announcement"},
+ mohap:{name:"MoHAP — National Policy for Smart Health Services and AI",date:"26 Nov 2026",url:"https://mohap.gov.ae/en/w/mohap-launches-new-initiatives-to-advance-healthcare-services-through-innovation-and-agentic-ai",type:"Government policy announcement"},
+ ehs:{name:"WAM — UAE AI Office, EHS and Siemens agentic AI training",date:"2 Nov 2026",url:"https://www.wam.ae/en/article/c31xc7f-uae-office-organises-specialised-training",type:"Government news agency"}
+};
+const N={
+ mohap:{x:190,y:130,r:55,name:"MoHAP",sub:"Federal health policy",group:"Government & regulation",description:"Federal Ministry of Health and Prevention. Announced the National Policy for the Promotion of Smart Health Services and AI in the Health Sector on 26 November 2026. Its 50% agentic-AI deployment figure is a two-year target, not an achieved result."},
+ doh:{x:490,y:135,r:57,name:"DoH Abu Dhabi",sub:"Health regulator",group:"Government & regulation",description:"Department of Health – Abu Dhabi. Collaborated with M42's ADHDS on integrating an AI Physician Assistant into Malaffi."},
+ ehs:{x:825,y:135,r:48,name:"EHS",sub:"Federal health services",group:"Healthcare delivery",description:"Emirates Health Services. Participated in agentic AI capability-building with the UAE AI Office and Siemens. The public report describes training and pilot identification, not a live cross-organisation agent network."},
+ ai_office:{x:1080,y:120,r:48,name:"UAE AI Office",sub:"Government AI capability",group:"Government & regulation",description:"UAE Artificial Intelligence Office. Collaborated with EHS and Siemens on an agentic AI training programme for healthcare leaders."},
+ siemens:{x:1260,y:285,r:40,name:"Siemens",sub:"Technology partner",group:"Technology & infrastructure",description:"Siemens participated in the EHS agentic AI training programme. The cited report does not establish a production orchestration deployment with EHS."},
+ m42:{x:480,y:385,r:70,name:"M42",sub:"Integrated health group",group:"Clinical intelligence & data",description:"M42 is the parent group of Abu Dhabi Health Data Services and the developer of Ossi, its AI Clinical Platform."},
+ adhds:{x:245,y:565,r:54,name:"ADHDS",sub:"Malaffi operator",group:"Data infrastructure",description:"Abu Dhabi Health Data Services, an M42 company, operates Malaffi and was responsible for integrating the AI Physician Assistant into the platform."},
+ malaffi:{x:500,y:690,r:66,name:"Malaffi",sub:"Abu Dhabi HIE",group:"Data infrastructure",description:"Abu Dhabi's Health Information Exchange, connecting provider health information. The November 2026 announcement reports more than 14 million patients and over four billion clinical records. Access remains subject to permissions and data-protection requirements."},
+ ossi:{x:735,y:465,r:55,name:"Ossi",sub:"M42 AI clinical platform",group:"Clinical intelligence & data",description:"M42's AI Clinical Platform powers the AI Physician Assistant integrated into Malaffi. The announced use case retrieves and summarises patient history; clinical decisions remain with physicians."},
+ azure:{x:970,y:565,r:53,name:"Microsoft Azure",sub:"UAE cloud hosting",group:"Technology & infrastructure",description:"The Malaffi AI Physician Assistant is hosted on Microsoft Azure cloud infrastructure in the UAE, according to the Malaffi announcement."},
+ awnic:{x:190,y:830,r:58,name:"Al Wathba",sub:"UAE insurer",group:"Insurance & finance",description:"Al Wathba Insurance reported that agentic AI is live in production across case-management operations. It reports a 50% reduction in case turnaround time; these performance figures are company-reported, not independently audited in this map."},
+ magure:{x:475,y:835,r:54,name:"Magure",sub:"Agent platform provider",group:"AI orchestration",description:"UAE-headquartered enterprise AI company. Its MagOneAI platform provides agent orchestration and governance for Al Wathba Insurance's production case-management deployment."},
+ magone:{x:745,y:830,r:55,name:"MagOneAI",sub:"Agentic orchestration",group:"AI orchestration",description:"Magure's enterprise agentic AI platform, described as providing orchestration and governance in the Al Wathba Insurance deployment."},
+ core42:{x:1030,y:810,r:55,name:"Core42 Compass",sub:"Model-serving layer",group:"Technology & infrastructure",description:"Core42 provides the model-serving layer through Compass, with private connectivity and in-country data residency for the Al Wathba deployment, as described in Core42's announcement."},
+ cases:{x:1290,y:635,r:58,name:"Case operations",sub:"Insurer workflow",group:"Insurance & finance",description:"Operational workflow in Al Wathba Insurance: agents read, classify, enrich and route customer cases, assemble case histories and surface next-best actions. Consequential decisions remain with Al Wathba professionals."}
+};
+const E=[
+ {id:"e1",from:"m42",to:"adhds",type:"ownership",status:"verified_operational",label:"M42 company",description:"ADHDS is identified as an M42 company. This establishes group affiliation, not unrestricted ownership of or access to every patient record.",sources:["malaffi"]},
+ {id:"e2",from:"adhds",to:"malaffi",type:"ownership",status:"verified_operational",label:"Platform operator",description:"ADHDS operates Malaffi and is responsible for integrating the AI Physician Assistant into the platform.",sources:["malaffi"]},
+ {id:"e3",from:"doh",to:"malaffi",type:"governance",status:"verified_operational",label:"Public-private health exchange",description:"DoH collaborated with M42's ADHDS on the Malaffi AI Physician Assistant integration. The public source describes the collaboration but does not disclose the full contractual or data-governance terms.",sources:["malaffi"]},
+ {id:"e4",from:"ossi",to:"malaffi",type:"technology",status:"verified_operational",label:"AI assistant integration",description:"Malaffi's AI Physician Assistant is powered by Ossi and integrated into the Malaffi environment for physician use.",sources:["malaffi"]},
+ {id:"e5",from:"m42",to:"ossi",type:"ownership",status:"verified_operational",label:"M42 AI platform",description:"Ossi is identified as M42's AI Clinical Platform.",sources:["malaffi"]},
+ {id:"e6",from:"azure",to:"ossi",type:"technology",status:"verified_operational",label:"UAE cloud hosting",description:"The Malaffi announcement states that the AI Physician Assistant is hosted on Microsoft Azure cloud infrastructure in the UAE. The source does not disclose the full cloud contract or technical architecture.",sources:["malaffi"]},
+ {id:"e7",from:"mohap",to:"mohap",type:"governance",status:"verified_activity",label:"National AI health policy",description:"MoHAP launched a national policy covering governance, partnerships, digital infrastructure, skills, security, ethics, research, data protection and patient rights. Its target to deploy agentic AI across 50% of targeted processes within two years is a future target.",sources:["mohap"]},
+ {id:"e8",from:"ai_office",to:"ehs",type:"capability",status:"verified_activity",label:"Agentic AI training",description:"The UAE AI Office, EHS and Siemens held a specialised training programme for EHS leaders and clinicians. The programme included workshops to identify potential pilots; this is capability-building, not proof of deployed agents.",sources:["ehs"]},
+ {id:"e9",from:"siemens",to:"ehs",type:"capability",status:"verified_activity",label:"Training collaboration",description:"Siemens participated in the EHS agentic AI training programme. No production deployment or commercial contract is established by the cited source.",sources:["ehs"]},
+ {id:"e10",from:"aw nic",to:"magure",type:"workflow",status:"verified_operational",label:"Agent platform deployment",description:"Al Wathba's production case-management agents are built and governed on Magure's MagOneAI platform.",sources:["awnic"]},
+ {id:"e11",from:"magure",to:"magone",type:"ownership",status:"verified_operational",label:"Platform provider",description:"MagOneAI is Magure's enterprise agentic AI platform.",sources:["awnic"]},
+ {id:"e12",from:"core42",to:"magone",type:"technology",status:"verified_operational",label:"Model serving",description:"Core42 Compass serves the models used by Al Wathba's agents. The announcement describes this as the model-serving layer, distinct from MagOneAI's orchestration layer.",sources:["awnic"]},
+ {id:"e13",from:"magone",to:"cases",type:"workflow",status:"verified_operational",label:"Orchestrates case agents",description:"MagOneAI provides the orchestration and governance platform for agents performing case reading, classification, enrichment, routing and next-best-action support.",sources:["awnic"]},
+ {id:"e14",from:"aw nic",to:"cases",type:"workflow",status:"verified_operational",label:"Live production workflow",description:"Al Wathba reports agentic AI live in production in case-management operations. Human professionals retain consequential decision authority.",sources:["awnic"]}
+];
+E.forEach(e=>{if(e.from==="aw nic")e.from="awnic"});
+let activeStatus="all",selectedNode=null,selectedEdge=null,query="";
+function el(tag,attrs,parent=svg,text){const n=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;parent.appendChild(n);return n}
+function statusVisible(e){return activeStatus==="all"||e.status===activeStatus}
+function searchVisible(e){if(!query)return true;const a=N[e.from],b=N[e.to];return (a.name+" "+b.name+" "+e.label+" "+e.description+" "+e.type).toLowerCase().includes(query)}
+function render(){svg.innerHTML="";const defs=el("defs",{});Object.entries(COLORS).forEach(([k,c])=>{const m=el("marker",{id:"arr-"+k,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto",markerUnits:"userSpaceOnUse"},defs);el("path",{d:"M0 0 L10 5 L0 10 z",fill:c},m)});
+el("text",{x:36,y:40,"font-size":13,"letter-spacing":2,fill:"#9fb9af"},"UAE HEALTHCARE · SELECTED PUBLIC-EVIDENCE NETWORK");
+const visibleEdges=E.filter(e=>statusVisible(e)&&searchVisible(e));
+const nodeIds=new Set();visibleEdges.forEach(e=>{nodeIds.add(e.from);nodeIds.add(e.to)});
+Object.entries(N).forEach(([id,n])=>{if((n.name+" "+n.group+" "+n.description).toLowerCase().includes(query))nodeIds.add(id)});
+visibleEdges.forEach(e=>{const a=N[e.from],b=N[e.to];if(!a||!b)return;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,sx=a.x+ux*(a.r+3),sy=a.y+uy*(a.r+3),ex=b.x-ux*(b.r+9),ey=b.y-uy*(b.r+9),bend=(Number(e.id.slice(1))%2?0.09:-0.09),cx=(sx+ex)/2-uy*d*bend,cy=(sy+ey)/2+ux*d*bend;const color=COLORS[e.type]||COLORS.capability;const path=el("path",{d:`M${sx},${sy} Q${cx},${cy} ${ex},${ey}`,class:"edge",stroke:color,"marker-end":`url(#arr-${e.type})`,"stroke-dasharray":e.status==="announced_planned"||e.status==="hypothesis_unverified"?"7 6":"none",opacity:selectedEdge&&selectedEdge!==e.id?".18":1,tabindex:0,role:"button","aria-label":e.label});path.addEventListener("click",()=>showEdge(e.id));path.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();showEdge(e.id)}});const lx=(sx+ex)/2-uy*14,ly=(sy+ey)/2+ux*14;el("text",{x:lx,y:ly,class:"edge-label",opacity:visibleEdges.length>11?.75:1},svg,e.label)});
+Object.entries(N).forEach(([id,n])=>{if(!nodeIds.has(id))return;const g=el("g",{class:"node"+(selectedNode===id?" selected":""),transform:`translate(${n.x} ${n.y})`,tabindex:0,role:"button","aria-label":n.name});const fill=selectedNode===id?"#246b59":"#143f37";el("circle",{r:n.r,fill,stroke:selectedNode===id?"#fff":"#638278","stroke-width":selectedNode===id?3:1.4},g);const fs=n.r>62?18:n.r>48?15:13;el("text",{y:-3,"font-size":fs,"font-weight":650},g,n.name);el("text",{y:17,class:"sub"},g,n.sub);g.addEventListener("click",()=>showNode(id));g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();showNode(id)}})});
+document.getElementById("count").textContent=visibleEdges.length+" relationships · "+nodeIds.size+" entities";
+}
+function showNode(id){selectedNode=id;selectedEdge=null;render();const n=N[id],related=E.filter(e=>(e.from===id||e.to===id)&&statusVisible(e));let html=`<div class="meta">${n.group}</div><div class="detail"><h3>${n.name}</h3><div class="desc">${n.description}</div><span class="pill">${related.length} mapped relationships</span><div class="section-label">Connected relationships</div>`;related.forEach(e=>{const other=N[e.from===id?e.to:e.from];html+=`<div class="desc"><span class="statusdot ${e.status==="verified_activity"?"activity":e.status==="announced_planned"?"planned":e.status==="hypothesis_unverified"?"hypothesis":""}"></span><b>${e.label}</b><br>${e.from===id?"To":"From"}: ${other.name}<br><span style="color:#a5bdb4">${STATUS[e.status]}</span></div>`});html+="</div>";document.getElementById("detail").className="";document.getElementById("detail").innerHTML=html}
+function showEdge(id){const e=E.find(x=>x.id===id);if(!e)return;selectedEdge=id;selectedNode=null;render();const a=N[e.from],b=N[e.to];let html=`<div class="meta">${e.type.replaceAll("_"," ")} relationship</div><div class="detail"><h3>${a.name} → ${b.name}</h3><span class="pill"><span class="statusdot ${e.status==="verified_activity"?"activity":e.status==="announced_planned"?"planned":e.status==="hypothesis_unverified"?"hypothesis":""}"></span>${STATUS[e.status]}</span><div class="desc"><b>${e.label}</b><br>${e.description}</div><div class="section-label">Evidence</div>`;e.sources.forEach(s=>{const src=SOURCES[s];html+=`<a class="source" href="${src.url}" target="_blank" rel="noopener noreferrer">${src.name} ↗<br><span style="color:#a5bdb4">${src.date} · ${src.type}</span></a>`});html+="</div>";document.getElementById("detail").className="";document.getElementById("detail").innerHTML=html}
+document.querySelectorAll("[data-status]").forEach(b=>b.addEventListener("click",()=>{activeStatus=b.dataset.status;document.querySelectorAll("[data-status]").forEach(x=>x.classList.toggle("active",x===b));selectedEdge=null;selectedNode=null;render();document.getElementById("detail").className="empty";document.getElementById("detail").textContent="Choose an organisation or connection on the map to inspect its evidence."}));
+document.getElementById("search").addEventListener("input",ev=>{query=ev.target.value.trim().toLowerCase();selectedNode=null;selectedEdge=null;render()});
+render();
+</script>
+</body>
+</html>
