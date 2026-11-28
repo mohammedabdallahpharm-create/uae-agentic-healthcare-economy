@@ -74,8 +74,11 @@ function applyZoom(next){
 function zoomAtCenter(factor){applyZoom(zoom*factor)}
 document.getElementById("zoomIn").addEventListener("click",()=>zoomAtCenter(1.25));
 document.getElementById("zoomOut").addEventListener("click",()=>zoomAtCenter(0.8));
-document.getElementById("zoomReset").addEventListener("click",()=>{viewCenter={x:900,y:675};applyZoom(1)});
+document.getElementById("zoomReset").addEventListener("click",()=>{viewCenter={x:900,y:675};applyZoom(1);document.getElementById("zoomSlider").value="100"});
+const zoomSlider=document.getElementById("zoomSlider");
+zoomSlider.addEventListener("input",()=>applyZoom(Number(zoomSlider.value)/100));
 applyZoom(zoom);
+zoomSlider.value=String(Math.round(zoom*100/5)*5);
 const COLORS={data:"#45d6b0",technology:"#63b8e8",ownership:"#b9a0f5",workflow:"#f0c46c",governance:"#ee8c9d",capability:"#a9b7b1"};
 const STATUS={verified_operational:"Verified operational",verified_activity:"Verified activity",announced_planned:"Announced / planned",hypothesis_unverified:"Hypothesis / unverified",secondary_corroboration:"Secondary corroboration"};
 const SOURCES={
