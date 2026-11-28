@@ -2,7 +2,7 @@
 
 An independent, evidence-led research map of the organisations, infrastructure, data relationships and workflows shaping the UAE healthcare system's possible transition toward agent-orchestrated operations.
 
-**Live status:** Initial interactive map / evidence registry v0.2  
+**Live status:** Abu Dhabi Phase 1 financing and claims expansion / evidence registry v0.3  
 **Baseline date:** 28 November 2026  
 **Repository:** https://github.com/mohammedabdallahpharm-create/uae-agentic-healthcare-economy
 
@@ -32,15 +32,15 @@ The first version uses a single HTML/SVG application to preserve the interaction
 
 The first evidence expansion is stored separately from the visualisation:
 
-**File:** `evidence/registry-v0.2.json`
+**File:** `evidence/registry-v0.3.json`
 
-- 23 source records
-- 12 additional system entities / actor classes
-- 17 documented relationships
-- 8 open research questions
+- 29 source records
+- 20 system entities / actor classes
+- 28 documented relationships
+- Expanded open research questions
 - Source publication dates (where known), access date, source type, evidence scope and limitations
 - Explicit distinction between verified operational relationships and regulatory/verified activity
-- No new visual nodes or edges have been added in this release
+- Abu Dhabi visual map now includes Shafafiya, Daman, Thiqa, PureHealth, payer / TPA / provider actor classes and DoH claims rules
 
 The expansion focuses on national and emirate-level health-information exchange and the payer-provider transaction layer:
 
@@ -91,15 +91,15 @@ The status applies to the specific relationship, not to the organisation as a wh
 - The visual map remains a selected evidence sample, not a comprehensive inventory of UAE healthcare actors.
 - The expanded registry is evidence coverage, not a full market census.
 - Contract values, revenue shares, detailed data-processing terms, exclusivity and complete technical architectures are generally not public in the sources reviewed.
-- The registry does not yet include a parsed current CBUAE insurer/TPA register or a verified named insurer–TPA relationship inventory.
+- The registry does not yet include a parsed current DoH authorised insurer/TPA roster or a verified named insurer–TPA relationship inventory.
 - The map does not yet model agent identity, permissions, auditability, legal delegation or the complete financial settlement chain.
 - No influence or economic-power scoring is implemented.
 
 ## Next research stages
 
-1. Parse the current CBUAE 2026 insurance-entity register and reconcile it with emirate-level permits.
-2. Verify current platform participation and technical scope for Riayati, NABIDH, Malaffi, Shafafiya and E-Claims Post Office.
-3. Expand the named insurer, TPA, provider and technology-vendor inventory from primary sources.
+1. Extract the current DoH authorised insurer and TPA lists and reconcile them with the CBUAE register.
+2. Verify current Shafafiya transaction participation, operational scope and technical pathways.
+3. Expand named insurer, TPA, provider and product/network relationships from current primary sources.
 4. Collect current claims adjudication, medical billing, prior-authorisation and payer-provider contract rules.
 5. Investigate agent identity, permissions, workflow routing, human approval, audit controls and exception handling.
 6. Trace the economic settlement chain without inferring financial control from message routing.
