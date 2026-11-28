@@ -58,7 +58,7 @@ let zoom=1,viewCenter={x:700,y:450};
 function applyZoom(next,anchor=viewCenter){
  const old=svg.viewBox.baseVal;
  const oldX=old.x,oldY=old.y,oldW=old.width,oldH=old.height;
- zoom=Math.max(0.7,Math.min(3.5,next));
+ zoom=Math.max(0.25,Math.min(3.5,next));
  const newW=BASE_VIEW.w/zoom,newH=BASE_VIEW.h/zoom;
  const px=(anchor.x-oldX)/oldW,py=(anchor.y-oldY)/oldH;
  const newX=anchor.x-px*newW,newY=anchor.y-py*newH;
