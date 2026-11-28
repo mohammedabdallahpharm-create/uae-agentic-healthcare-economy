@@ -106,7 +106,7 @@ const N={
  m42:{x:500,y:420,r:70,name:"M42",sub:"Integrated health group",group:"Clinical intelligence & data",description:"M42 is the parent group of Abu Dhabi Health Data Services and the developer of Ossi, its AI Clinical Platform."},
  adhds:{x:220,y:610,r:54,name:"ADHDS",sub:"Malaffi operator",group:"Data infrastructure",description:"Abu Dhabi Health Data Services, an M42 company, operates Malaffi and was responsible for integrating the AI Physician Assistant into the platform."},
  malaffi:{x:480,y:790,r:66,name:"Malaffi",sub:"Abu Dhabi HIE",group:"Data infrastructure",description:"Abu Dhabi's Health Information Exchange, connecting provider health information. The November 2026 announcement reports more than 14 million patients and over four billion clinical records. Access remains subject to permissions and data-protection requirements."},
- ossi:{x:680,y:570,r:55,name:"Ossi",sub:"M42 AI clinical platform",group:"Clinical intelligence & data",description:"M42's AI Clinical Platform powers the AI Physician Assistant integrated into Malaffi. The announced use case retrieves and summarises patient history; clinical decisions remain with physicians."},
+ ossi:{x:680,y:570,r:55,name:"Ossi",sub:"M42 AI clinical platform",group:"Clinical intelligence & data",description:"M42's AI Clinical Platform powers the AI Physician Assistant integrated into Malaffi. Ossi is a cross-region M42 platform; its placement here highlights the documented Malaffi integration and does not imply that Ossi is limited to Abu Dhabi. The announced use case retrieves and summarises patient history; clinical decisions remain with physicians."},
  azure:{x:680,y:960,r:53,name:"Microsoft Azure",sub:"UAE cloud hosting",group:"Technology & infrastructure",description:"The Malaffi AI Physician Assistant is hosted on Microsoft Azure cloud infrastructure in the UAE, according to the Malaffi announcement."},
  awnic:{x:210,y:1120,r:58,name:"Al Wathba",sub:"UAE insurer",group:"Insurance & finance",description:"Al Wathba Insurance reported that agentic AI is live in production across case-management operations. It reports a 50% reduction in case turnaround time; these performance figures are company-reported, not independently audited in this map."},
  magure:{x:445,y:1190,r:54,name:"Magure",sub:"Agent platform provider",group:"AI orchestration",description:"UAE-headquartered enterprise AI company. Its MagOneAI platform provides agent orchestration and governance for Al Wathba Insurance's production case-management deployment."},
@@ -172,7 +172,7 @@ function render(){svg.innerHTML="";const defs=el("defs",{});Object.entries(COLOR
 const coverage={
  "ABU DHABI":{entities:["doh","m42","adhds","malaffi","ossi","azure","physicians","awnic","magure","magone","core42","cases","doh_authorised"],edges:["e1","e2","e3","e4","e5","e6","e10","e11","e12","e13","e14","e15","e21"],cx:430,cy:800,base:180,scale:48},
  "DUBAI":{entities:["dha","nabidh","dha_pi","dha_hip","dubai_health","provider_acceptance","insurer_tpa_networks"],edges:["e19","e20","e22","e23","e24"],cx:1040,cy:800,base:180,scale:48},
- "NORTHERN EMIRATES":{entities:["ehs","shjha","whi","eclaims"],edges:["e25","e26"],cx:1510,cy:800,base:180,scale:48}
+ "NORTHERN EMIRATES":{entities:["shjha","whi","eclaims"],edges:["e25","e26"],cx:1510,cy:800,base:180,scale:48}
 };
 const regions=[
  {cx:900,cy:145,rx:840,ry:112,title:"FEDERAL & CROSS-EMIRATE LAYER",sub:"CBUAE registration · MoHAP · UAE AI Office · national infrastructure · shared actors"},
@@ -200,7 +200,7 @@ const POS={
  mohap:[150,145],policy:[350,145],ai_office:[560,145],siemens:[760,145],cbu:[980,145],insurer_register:[1190,145],tpa_register:[1400,145],
  doh:[110,470],m42:[350,470],adhds:[120,680],malaffi:[350,820],ossi:[555,650],azure:[600,990],physicians:[110,1050],awnic:[600,1130],magure:[340,1170],magone:[790,1170],core42:[790,990],cases:[790,820],
  dha:[900,480],nabidh:[1050,660],dha_pi:[900,840],dha_hip:[1100,1000],dubai_health:[900,1130],provider_acceptance:[1130,1160],insurer_tpa_networks:[1120,810],
- ehs:[1510,520],shjha:[1320,650],whi:[1570,850],eclaims:[1370,1080],doh_authorised:[110,600]
+ ehs:[1600,145],shjha:[1320,650],whi:[1570,850],eclaims:[1370,1080],doh_authorised:[110,600]
 };
 Object.entries(POS).forEach(([id,p])=>{if(N[id]){N[id].x=p[0];N[id].y=p[1];}});
 const visibleEdges=E.filter(e=>statusVisible(e)&&searchVisible(e));
