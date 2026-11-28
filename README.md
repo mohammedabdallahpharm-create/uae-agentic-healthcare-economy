@@ -2,7 +2,7 @@
 
 An independent, evidence-led research map of the organisations, infrastructure, data relationships and workflows shaping the UAE healthcare system's possible transition toward agent-orchestrated operations.
 
-**Live status:** Initial prototype / v0.1  
+**Live status:** Initial interactive map / evidence registry v0.2  
 **Baseline date:** 28 November 2026  
 **Repository:** https://github.com/mohammedabdallahpharm-create/uae-agentic-healthcare-economy
 
@@ -14,6 +14,7 @@ An independent, evidence-led research map of the organisations, infrastructure, 
 - A data exchange does not imply ownership of the underlying data or unrestricted access.
 - Vendor-reported performance figures must be labelled as company-reported unless independently validated.
 - Node size is a visual grouping aid only; it is not a score of influence, market share or valuation.
+- Regulatory permission, platform operation, data access, workflow control and economic value capture are separate questions.
 
 ## Current implementation
 
@@ -27,18 +28,51 @@ The first version uses a single HTML/SVG application to preserve the interaction
 - Select an edge to inspect its description, evidence status and source.
 - Search and evidence-status filters are available.
 
+## Evidence registry v0.2
+
+The first evidence expansion is stored separately from the visualisation:
+
+**File:** `evidence/registry-v0.2.json`
+
+- 23 source records
+- 12 additional system entities / actor classes
+- 17 documented relationships
+- 8 open research questions
+- Source publication dates (where known), access date, source type, evidence scope and limitations
+- Explicit distinction between verified operational relationships and regulatory/verified activity
+- No new visual nodes or edges have been added in this release
+
+The expansion focuses on national and emirate-level health-information exchange and the payer-provider transaction layer:
+
+- **Riayati / NUMR:** national unified medical-record programme and stated integration with NABIDH and Malaffi.
+- **NABIDH:** Dubai health-information exchange.
+- **Malaffi:** Abu Dhabi health-information exchange, operated by ADHDS under a public-private partnership with DoH.
+- **Shafafiya:** DoH data standards portal and exchange software/web services, including claims-related healthcare transactions.
+- **E-Claims Post Office:** Riayati component facilitating payer-provider eligibility, authorisation, claims, e-prescription and response exchange in the Northern Emirates.
+- **CBUAE / DoH / DHA:** federal insurance and TPA registration, emirate-level health insurance permits, and Abu Dhabi provider-payer/TPA regulatory frameworks.
+
+### Important interpretation boundaries
+
+- HIE connectivity is not agentic orchestration.
+- A claims exchange platform is not necessarily a claims adjudication engine.
+- A regulator's requirement is not evidence of compliance by every regulated entity.
+- A TPA's permitted regulatory role does not prove a specific insurer–TPA contract.
+- A platform operator does not automatically own the underlying patient records.
+- Historical platform metrics shown on official pages last updated in 2024 are not presented as current 2026 totals.
+- The CBUAE 2026 insurance register has been located but not yet parsed into individual insurer/TPA entities.
+
 ## Evidence status
 
 | Status | Meaning |
 |---|---|
-| `verified_operational` | Public evidence describes an operational deployment or an established operating relationship. |
-| `verified_activity` | A completed activity or policy issuance is documented, but it is not necessarily a live agent deployment. |
+| `verified_operational` | Public evidence describes an operational deployment, platform or established operating relationship. |
+| `verified_activity` | A completed activity, policy, standard, register or regulatory obligation is documented; this does not prove universal implementation. |
 | `announced_planned` | An initiative, agreement, target or future deployment has been announced but is not established as operational. |
 | `hypothesis_unverified` | A research hypothesis requiring further verification. |
 
-The status applies to the specific edge, not to the organisation as a whole. A source may establish that a deployment exists without independently validating its performance claims or disclosing the full contract.
+The status applies to the specific relationship, not to the organisation as a whole. A source may establish that a deployment exists without independently validating its performance claims or disclosing the full contract.
 
-## Initial evidence base
+## Initial agentic AI evidence base
 
 1. **MoHAP — National Policy for the Promotion of Smart Health Services and AI in the Health Sector**, 26 November 2026. The 50% agentic-AI deployment figure is a two-year target, not an achieved deployment rate.  
    https://mohap.gov.ae/en/w/mohap-launches-new-initiatives-to-advance-healthcare-services-through-innovation-and-agentic-ai
@@ -52,25 +86,27 @@ The status applies to the specific edge, not to the organisation as a whole. A s
 4. **WAM — UAE AI Office organises specialised agentic AI training programme with EHS and Siemens**, 2 November 2026. This is evidence of a completed capability-building programme and pilot-identification activity, not evidence of production deployment.  
    https://www.wam.ae/en/article/c31xc7f-uae-office-organises-specialised-training
 
-## Known limitations of v0.1
+## Known limitations
 
-- This is a selected evidence sample, not a comprehensive inventory of UAE healthcare actors.
-- Relationship records are based on the cited public sources; contract values, revenue shares, detailed data-processing terms, exclusivity and complete technical architectures are generally not public in these sources.
-- The map does not yet cover all emirates, insurers, TPAs, provider groups, HIEs, claims rails, regulators or AI vendors.
+- The visual map remains a selected evidence sample, not a comprehensive inventory of UAE healthcare actors.
+- The expanded registry is evidence coverage, not a full market census.
+- Contract values, revenue shares, detailed data-processing terms, exclusivity and complete technical architectures are generally not public in the sources reviewed.
+- The registry does not yet include a parsed current CBUAE insurer/TPA register or a verified named insurer–TPA relationship inventory.
+- The map does not yet model agent identity, permissions, auditability, legal delegation or the complete financial settlement chain.
 - No influence or economic-power scoring is implemented.
-- The map currently distinguishes relationship classes and evidence status, but does not yet model the full legal authority, permissions, agent identity, auditability or financial settlement chain.
 
-## Next research and development stages
+## Next research stages
 
-1. Expand the UAE entity inventory by emirate and system function.
-2. Create a structured, separately maintained entity / relationship / source registry.
-3. Add contract and ownership evidence only where public sources support it.
-4. Map payer-provider claims, authorisation, payment and reimbursement connections.
-5. Investigate agent identity, permissions, workflow routing, human approval and audit controls.
-6. Add separate Ecosystem, Orchestration & Control, and Economic Power & Value Flow views.
-7. Add source freshness and verification dates to every relationship.
-8. Test mobile usability, accessibility, graph readability and evidence navigation.
+1. Parse the current CBUAE 2026 insurance-entity register and reconcile it with emirate-level permits.
+2. Verify current platform participation and technical scope for Riayati, NABIDH, Malaffi, Shafafiya and E-Claims Post Office.
+3. Expand the named insurer, TPA, provider and technology-vendor inventory from primary sources.
+4. Collect current claims adjudication, medical billing, prior-authorisation and payer-provider contract rules.
+5. Investigate agent identity, permissions, workflow routing, human approval, audit controls and exception handling.
+6. Trace the economic settlement chain without inferring financial control from message routing.
+7. Only after evidence coverage improves, add separate Ecosystem, Orchestration & Control, and Economic Power & Value Flow views.
+8. Add source freshness and verification dates to every relationship.
+9. Test mobile usability, accessibility, graph readability and evidence navigation.
 
 ## Deployment
 
-The repository is configured for a static Vercel deployment. The current application entry point is `index.html`. Connect this GitHub repository to Vercel and deploy with no build command and no output-directory override.
+The repository is configured for a static Vercel deployment. The current application entry point is `index.html`. The evidence registry is currently a separate JSON research artefact and is not yet wired into the visual interface.
