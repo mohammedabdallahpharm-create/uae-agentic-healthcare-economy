@@ -243,8 +243,8 @@ function render(){svg.innerHTML="";const defs=el("defs",{});Object.entries(COLOR
 
 // Geographic clusters are visual groupings, not identical regulatory jurisdictions.
 const coverage={
- "ABU DHABI":{entities:["doh","m42","adhds","malaffi","ossi","azure","physicians","awnic","magure","magone","core42","cases","roadmap","doh_authorised","shafafiya","daman","thiqa","purehealth","payers","tpas","providers","adjudication","seha","daman_tpa"],edges:["e1","e2","e3","e4","e5","e6","e10","e11","e12","e13","e14","e15","e21","e33","e34","e35","e36","e37","e38","e39","e40","e41","e42","e43","e44","e45","e46","e47"],cx:430,cy:800,r:550},
- "DUBAI":{entities:["dha","nabidh","eclaimlink","dha_pi","dha_hip","enaya","dubai_health","provider_acceptance","insurer_tpa_networks"],edges:["e19","e20","e22","e23","e24","e27","e32"],cx:1320,cy:800,r:440}
+ "ABU DHABI":{entities:["doh","m42","adhds","malaffi","ossi","azure","physicians","awnic","magure","magone","core42","cases","roadmap","doh_authorised","shafafiya","daman","thiqa","purehealth","payers","tpas","providers","adjudication","seha","daman_tpa"],edges:["e1","e2","e3","e4","e5","e6","e10","e11","e12","e13","e14","e15","e21","e33","e34","e35","e36","e37","e38","e39","e40","e41","e42","e43","e44","e45","e46","e47"],cx:450,cy:750,r:600},
+ "DUBAI":{entities:["dha","nabidh","eclaimlink","dha_pi","dha_hip","enaya","dubai_health","provider_acceptance","insurer_tpa_networks"],edges:["e19","e20","e22","e23","e24","e27","e32"],cx:1480,cy:800,r:440}
 };
 const regions=Object.entries(coverage).map(([title,c])=>({...c,title,sub:c.entities.length+" mapped entities · "+c.edges.length+" mapped relationships"}));
 regions.forEach((r,i)=>{
@@ -270,7 +270,7 @@ const POS={
  mohap:[150,155],policy:[350,155],ai_office:[560,155],siemens:[760,155],cbu:[980,155],insurer_register:[1190,155],tpa_register:[1400,155],mohre:[1600,155],ehs:[1830,155],
  whi:[1510,360],eclaims:[1730,360],dubai_insurance:[1940,360],whi_network:[1730,560],
  doh:[160,470],m42:[350,470],adhds:[105,610],malaffi:[285,635],physicians:[170,770],seha:[420,610],doh_authorised:[430,770],shafafiya:[650,700],daman:[470,810],thiqa:[480,940],purehealth:[690,1040],payers:[850,730],tpas:[850,875],providers:[780,1010],adjudication:[650,855],daman_tpa:[550,1090],ossi:[140,950],azure:[340,950],awnic:[105,1090],magure:[285,1090],magone:[390,1210],core42:[180,1280],cases:[265,1260],roadmap:[455,1090],
- dha:[1214,560],nabidh:[1120,735],eclaimlink:[1300,755],dha_pi:[1450,575],dha_hip:[1450,680],enaya:[1190,950],dubai_health:[1330,990],provider_acceptance:[1480,1000],insurer_tpa_networks:[1510,850]
+ dha:[1374,560],nabidh:[1280,735],eclaimlink:[1460,755],dha_pi:[1610,575],dha_hip:[1610,680],enaya:[1350,950],dubai_health:[1490,990],provider_acceptance:[1640,1000],insurer_tpa_networks:[1670,850]
 };
 Object.entries(POS).forEach(([id,p])=>{if(N[id]){N[id].x=p[0];N[id].y=p[1];}});
 const regionalNodeIds=new Set(Object.values(coverage).flatMap(c=>c.entities));
