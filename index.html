@@ -8,7 +8,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b2926;--panel:#103832;--panel2:#16453d;--ink:#edf5f1;--muted:#a5bdb4;--line:#31584f;--mint:#45d6b0;--blue:#63b8e8;--gold:#f0c46c;--violet:#b9a0f5;--rose:#ee8c9d;--grey:#a9b7b1}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-button,input{font:inherit}button{cursor:pointer}.app{max-width:1700px;margin:auto;padding:22px 24px 30px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:18px}.eyebrow{color:var(--mint);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:clamp(24px,3vw,39px);line-height:1.08;margin:8px 0}.subtitle{color:var(--muted);font-size:14px;max-width:760px;line-height:1.5}.stamp{border:1px solid #477168;border-radius:12px;padding:10px 13px;color:var(--muted);font-size:11px;white-space:nowrap}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:18px 0}.search{background:#0f3933;border:1px solid #42665d;color:var(--ink);border-radius:9px;padding:10px 12px;min-width:220px;flex:1;max-width:360px;outline:none}.search:focus{border-color:var(--mint)}.filter{border:1px solid #42665d;background:#103832;color:var(--muted);border-radius:9px;padding:9px 12px;font-size:12px}.filter.active{background:#1b594c;border-color:var(--mint);color:#fff}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:stretch}.mapbox{position:relative;min-width:0;border:1px solid #31584f;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 45% 45%,#17473f 0%,#0d302b 68%);min-height:650px}.mapbox svg{display:block;width:100%;height:auto;min-height:650px}.side{background:#103832;border:1px solid #31584f;border-radius:16px;padding:17px;min-height:650px}.side h2{font-size:17px;margin:0 0 6px}.side .hint{color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:15px}.detail{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.detail h3{font-size:16px;margin:0 0 5px}.meta{color:var(--muted);font-size:11px;letter-spacing:.4px;text-transform:uppercase}.desc{font-size:13px;line-height:1.55;color:#d4e3dc;margin:9px 0}.pill{display:inline-block;border:1px solid #54776d;border-radius:20px;padding:4px 8px;font-size:10px;color:#d4e3dc;margin:3px 3px 3px 0}.source{display:block;color:#8fd9c4;font-size:12px;line-height:1.45;text-decoration:none;margin:9px 0}.source:hover{text-decoration:underline}.empty{color:var(--muted);font-size:12px;line-height:1.5;padding:12px;background:#0c302b;border-radius:9px}.legend{display:flex;flex-wrap:wrap;gap:12px;padding:12px 2px 0;color:var(--muted);font-size:11px}.key{display:inline-flex;align-items:center;gap:6px}.swatch{width:23px;height:3px;border-radius:4px}.dash{width:23px;border-top:2px dashed var(--grey)}.node{cursor:pointer}.node circle{transition:stroke .15s,fill .15s}.node:hover circle,.node.selected circle{stroke:#fff;stroke-width:3}.node text{pointer-events:none;fill:#f1f6f3;text-anchor:middle}.node .sub{fill:#a9c2b8;font-size:10px}.edge{fill:none;stroke-width:2.3;opacity:.82}.edge:hover{opacity:1;stroke-width:3.4}.edge-label{fill:#d6e5df;font-size:10px;text-anchor:middle;paint-order:stroke;stroke:#0d302b;stroke-width:4px;stroke-linejoin:round}.map-note{position:absolute;bottom:12px;left:14px;color:#9fb9af;font-size:10px;background:#0b2926c9;padding:6px 8px;border-radius:6px}.map-controls{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;padding:6px;background:#0b2926dc;border:1px solid #477168;border-radius:10px;z-index:2}.map-controls button{width:34px;height:32px;border:1px solid #42665d;border-radius:7px;background:#103832;color:var(--ink);font-size:18px;line-height:1}.map-controls button:hover{border-color:var(--mint);background:#1b594c}.zoom-level{min-width:48px;text-align:center;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.zoom-slider{width:110px;accent-color:var(--mint);height:24px;touch-action:pan-x}.mapbox svg{touch-action:pan-x pan-y;overscroll-behavior:contain}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1700px;margin:auto;padding:22px 24px 30px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:18px}.eyebrow{color:var(--mint);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:clamp(24px,3vw,39px);line-height:1.08;margin:8px 0}.subtitle{color:var(--muted);font-size:14px;max-width:760px;line-height:1.5}.stamp{border:1px solid #477168;border-radius:12px;padding:10px 13px;color:var(--muted);font-size:11px;white-space:nowrap}.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:18px 0}.search{background:#0f3933;border:1px solid #42665d;color:var(--ink);border-radius:9px;padding:10px 12px;min-width:220px;flex:1;max-width:360px;outline:none}.search:focus{border-color:var(--mint)}.filter{border:1px solid #42665d;background:#103832;color:var(--muted);border-radius:9px;padding:9px 12px;font-size:12px}.filter.active{background:#1b594c;border-color:var(--mint);color:#fff}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:stretch}.mapbox{position:relative;min-width:0;border:1px solid #31584f;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 45% 45%,#17473f 0%,#0d302b 68%);min-height:650px}.mapbox svg{display:block;width:100%;height:auto;min-height:650px}.side{background:#103832;border:1px solid #31584f;border-radius:16px;padding:17px;min-height:650px}.side h2{font-size:17px;margin:0 0 6px}.side .hint{color:var(--muted);font-size:12px;line-height:1.5;margin-bottom:15px}.detail{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.detail h3{font-size:16px;margin:0 0 5px}.meta{color:var(--muted);font-size:11px;letter-spacing:.4px;text-transform:uppercase}.desc{font-size:13px;line-height:1.55;color:#d4e3dc;margin:9px 0}.pill{display:inline-block;border:1px solid #54776d;border-radius:20px;padding:4px 8px;font-size:10px;color:#d4e3dc;margin:3px 3px 3px 0}.source{display:block;color:#8fd9c4;font-size:12px;line-height:1.45;text-decoration:none;margin:9px 0}.source:hover{text-decoration:underline}.empty{color:var(--muted);font-size:12px;line-height:1.5;padding:12px;background:#0c302b;border-radius:9px}.legend{display:flex;flex-wrap:wrap;gap:12px;padding:12px 2px 0;color:var(--muted);font-size:11px}.key{display:inline-flex;align-items:center;gap:6px}.swatch{width:23px;height:3px;border-radius:4px}.dash{width:23px;border-top:2px dashed var(--grey)}.node{cursor:pointer}.node circle{transition:stroke .15s,fill .15s}.node:hover circle,.node.selected circle{stroke:#fff;stroke-width:3}.node text{pointer-events:none;fill:#f1f6f3;text-anchor:middle}.node .sub{fill:#a9c2b8;font-size:10px}.edge{fill:none;stroke-width:2.3;opacity:.82}.edge:hover{opacity:1;stroke-width:3.4}.edge-label{fill:#d6e5df;font-size:10px;text-anchor:middle;paint-order:stroke;stroke:#0d302b;stroke-width:4px;stroke-linejoin:round}.map-note{position:absolute;bottom:12px;left:14px;color:#9fb9af;font-size:10px;background:#0b2926c9;padding:6px 8px;border-radius:6px}.map-controls{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;padding:6px;background:#0b2926dc;border:1px solid #477168;border-radius:10px;z-index:2}.map-controls button{width:34px;height:32px;border:1px solid #42665d;border-radius:7px;background:#103832;color:var(--ink);font-size:18px;line-height:1}.map-controls button:hover{border-color:var(--mint);background:#1b594c}.zoom-level{min-width:48px;text-align:center;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.zoom-slider{width:110px;accent-color:var(--mint);height:24px;touch-action:pan-x}.mapbox svg{touch-action:none;overscroll-behavior:contain;cursor:grab}.mapbox svg.is-panning{cursor:grabbing}
 @media(max-width:600px){.mapbox{overflow:hidden;min-height:480px}.mapbox svg{width:100%;max-width:100%;min-height:0;height:auto;aspect-ratio:4/3}.map-controls{gap:4px;padding:5px}.map-controls button{width:30px;height:30px}.zoom-slider{width:75px}}.count{color:var(--muted);font-size:11px;margin-left:auto}.statusdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--mint)}.statusdot.activity{background:var(--blue)}.statusdot.planned{background:var(--gold)}.statusdot.hypothesis{background:var(--rose)}.statusdot.secondary{background:var(--grey)}.section-label{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mint);margin:17px 0 7px}.method{border-top:1px solid var(--line);margin-top:18px;padding-top:13px;color:var(--muted);font-size:11px;line-height:1.55}.footer{display:flex;justify-content:space-between;gap:12px;color:#8ea99f;font-size:10px;margin-top:14px;flex-wrap:wrap}
 @media(max-width:1000px){.layout{grid-template-columns:1fr}.side{min-height:0}.mapbox,.mapbox svg{min-height:560px}.top{flex-direction:column}.stamp{white-space:normal}}
 @media(max-width:600px){.app{padding:16px 12px 24px}.mapbox{overflow-x:auto}.mapbox svg{width:1150px;max-width:none;min-height:860px}.search{max-width:none;flex-basis:100%}.stamp{font-size:10px}}
@@ -18,7 +18,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1700px;margin:aut
 <div class="app">
 <header class="top">
  <div><div class="eyebrow">Evidence-led ecosystem intelligence · UAE</div><h1>UAE Agent-Orchestrated<br>Healthcare Economy</h1><div class="subtitle">A living map of the organisations, infrastructure, data relationships and workflows shaping the possible transition toward agent-orchestrated healthcare. A connection is not assumed to mean autonomous execution.</div></div>
- <div class="stamp">REGIONAL MAP · 28 NOV 2026<br>Evidence baseline · v0.4</div>
+ <div class="stamp">REVIEW BUILD · 29 NOV 2026<br>Map interaction update · evidence v0.4</div>
 </header>
 <div class="toolbar">
  <input id="search" class="search" type="search" placeholder="Search organisations or relationships…" aria-label="Search map">
@@ -34,11 +34,11 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1700px;margin:aut
  <main class="mapbox">
   <svg id="map" viewBox="0 0 2200 1350" role="img" aria-label="Interactive regional map of the UAE agent-orchestrated healthcare economy"></svg>
   <div class="map-controls" role="group" aria-label="Map zoom controls"><button id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out">−</button><span class="zoom-level" id="zoomLevel">100%</span><input id="zoomSlider" class="zoom-slider" type="range" min="25" max="350" step="5" value="100" aria-label="Map zoom level" title="Zoom 25%–350%"><button id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="zoomReset" type="button" aria-label="Reset zoom" title="Reset zoom">↺</button></div>
-  <div class="map-note">Select a node or connection to inspect its evidence · Scroll horizontally on smaller screens · Geographic groupings are not jurisdictional equivalence</div>
+  <div class="map-note">Select nodes or lines for evidence · Drag empty map space to pan · Zoom 25%–350% · Regional groupings are not jurisdictional equivalence</div>
  </main>
  <aside class="side">
   <h2>Map intelligence</h2>
-  <div class="hint">Abu Dhabi is grouped into three connected sub-bubbles. Select a node or line to inspect the relationship, evidence and limitations.</div>
+  <div class="hint">Abu Dhabi is grouped into three connected sub-bubbles. Federal and cross-emirate actors sit above the emirate maps. Drag the map to explore; select a node or line to inspect evidence and limitations.</div>
   <div id="detail" class="empty">Choose an organisation or connection on the map. Evidence records and source limitations will appear here.</div>
   <div class="section-label">Relationship key</div>
   <div class="key"><span class="swatch" style="background:var(--mint)"></span> Data / information exchange</div><br>
@@ -57,7 +57,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1700px;margin:aut
 <b>Bubble size:</b> represents the amount of mapped information, not market share, valuation or influence. Regional groupings do not imply identical legal jurisdiction.</div>
  </aside>
 </div>
-<div class="footer"><span>Independent research project · Public-source evidence only</span><span>Version 1.2 · Abu Dhabi operational sub-bubbles · Evidence distinctions explicit</span></div>
+<div class="footer"><span>Independent research project · Public-source evidence only</span><span>Review build 1.3 · Cross-emirate layer restored · Pan and zoom enabled</span></div>
 </div>
 <script>
 const NS="http://www.w3.org/2000/svg";
@@ -77,6 +77,28 @@ document.getElementById("zoomOut").addEventListener("click",()=>zoomAtCenter(0.8
 document.getElementById("zoomReset").addEventListener("click",()=>{viewCenter={x:1100,y:675};applyZoom(1);document.getElementById("zoomSlider").value="100"});
 const zoomSlider=document.getElementById("zoomSlider");
 zoomSlider.addEventListener("input",()=>applyZoom(Number(zoomSlider.value)/100));
+// Drag empty map space to pan without stealing node/edge clicks.
+let panState=null;
+svg.addEventListener("pointerdown",ev=>{
+  if(ev.target.closest?.(".node,.edge"))return;
+  const rect=svg.getBoundingClientRect();
+  panState={x:ev.clientX,y:ev.clientY,cx:viewCenter.x,cy:viewCenter.y,w:BASE_VIEW.w/zoom,h:BASE_VIEW.h/zoom,rectW:rect.width,rectH:rect.height,moved:false};
+  svg.classList.add("is-panning");
+  svg.setPointerCapture?.(ev.pointerId);
+});
+svg.addEventListener("pointermove",ev=>{
+  if(!panState)return;
+  const dx=ev.clientX-panState.x,dy=ev.clientY-panState.y;
+  if(Math.abs(dx)+Math.abs(dy)>4)panState.moved=true;
+  if(!panState.moved)return;
+  viewCenter.x=panState.cx-dx*(panState.w/panState.rectW);
+  viewCenter.y=panState.cy-dy*(panState.h/panState.rectH);
+  applyZoom(zoom);
+});
+function endPan(){panState=null;svg.classList.remove("is-panning")}
+svg.addEventListener("pointerup",endPan);
+svg.addEventListener("pointercancel",endPan);
+
 applyZoom(zoom);
 zoomSlider.value=String(Math.round(zoom*100/5)*5);
 const COLORS={data:"#45d6b0",technology:"#63b8e8",ownership:"#b9a0f5",workflow:"#f0c46c",governance:"#ee8c9d",capability:"#a9b7b1"};
@@ -245,14 +267,14 @@ el("text",{x:1100,y:55,"text-anchor":"middle","font-size":16,"font-weight":750,"
 el("text",{x:1100,y:78,"text-anchor":"middle","font-size":10,fill:"#a5bdb4"},svg,"Shared national infrastructure · federal registers · cross-emirate schemes");
 // Positions retain a shared federal layer and cluster emirate-specific actors without assigning cross-emirate entities to a single jurisdiction.
 const POS={
- mohap:[150,155],policy:[350,155],ai_office:[560,155],siemens:[760,155],cbu:[980,155],insurer_register:[1190,155],tpa_register:[1400,155],mohre:[1600,155],ehs:[1830,155],
+ mohap:[150,155],policy:[350,155],ai_office:[560,155],siemens:[760,155],cbu:[980,155],insurer_register:[1190,155],tpa_register:[1400,155],mohre:[1600,155],ehs:[1830,155],\n whi:[1510,360],eclaims:[1730,360],dubai_insurance:[1940,360],whi_network:[1730,560],
  doh:[160,470],m42:[350,470],adhds:[105,610],malaffi:[285,635],physicians:[170,770],seha:[420,610],doh_authorised:[430,770],shafafiya:[650,700],daman:[470,810],thiqa:[480,940],purehealth:[690,1040],payers:[850,730],tpas:[850,875],providers:[780,1010],adjudication:[650,855],daman_tpa:[550,1090],ossi:[140,950],azure:[340,950],awnic:[105,1090],magure:[285,1090],magone:[390,1210],core42:[180,1280],cases:[265,1260],roadmap:[455,1090],
  dha:[1214,560],nabidh:[1120,735],eclaimlink:[1300,755],dha_pi:[1450,575],dha_hip:[1450,680],enaya:[1190,950],dubai_health:[1330,990],provider_acceptance:[1480,1000],insurer_tpa_networks:[1510,850],
  shjha:[1960,850],whi:[1770,360],eclaims:[1980,360],dubai_insurance:[1770,560],whi_network:[1980,560]
 };
 Object.entries(POS).forEach(([id,p])=>{if(N[id]){N[id].x=p[0];N[id].y=p[1];}});
 const regionalNodeIds=new Set(Object.values(coverage).flatMap(c=>c.entities));
-const federalNodeIds=new Set(["mohap","policy","ai_office","siemens","cbu","insurer_register","tpa_register","mohre","ehs"]);
+const federalNodeIds=new Set(["mohap","policy","ai_office","siemens","cbu","insurer_register","tpa_register","mohre","ehs","whi","eclaims","dubai_insurance","whi_network"]);
 const allowedNodeIds=new Set([...regionalNodeIds,...federalNodeIds]);
 const visibleEdges=E.filter(e=>allowedNodeIds.has(e.from)&&allowedNodeIds.has(e.to)&&statusVisible(e)&&searchVisible(e));
 const nodeIds=new Set(federalNodeIds);
