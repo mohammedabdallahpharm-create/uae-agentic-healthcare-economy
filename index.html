@@ -267,10 +267,10 @@ el("text",{x:1100,y:55,"text-anchor":"middle","font-size":16,"font-weight":750,"
 el("text",{x:1100,y:78,"text-anchor":"middle","font-size":10,fill:"#a5bdb4"},svg,"Shared national infrastructure · federal registers · cross-emirate schemes");
 // Positions retain a shared federal layer and cluster emirate-specific actors without assigning cross-emirate entities to a single jurisdiction.
 const POS={
- mohap:[150,155],policy:[350,155],ai_office:[560,155],siemens:[760,155],cbu:[980,155],insurer_register:[1190,155],tpa_register:[1400,155],mohre:[1600,155],ehs:[1830,155],\n whi:[1510,360],eclaims:[1730,360],dubai_insurance:[1940,360],whi_network:[1730,560],
+ mohap:[150,155],policy:[350,155],ai_office:[560,155],siemens:[760,155],cbu:[980,155],insurer_register:[1190,155],tpa_register:[1400,155],mohre:[1600,155],ehs:[1830,155],
+ whi:[1510,360],eclaims:[1730,360],dubai_insurance:[1940,360],whi_network:[1730,560],
  doh:[160,470],m42:[350,470],adhds:[105,610],malaffi:[285,635],physicians:[170,770],seha:[420,610],doh_authorised:[430,770],shafafiya:[650,700],daman:[470,810],thiqa:[480,940],purehealth:[690,1040],payers:[850,730],tpas:[850,875],providers:[780,1010],adjudication:[650,855],daman_tpa:[550,1090],ossi:[140,950],azure:[340,950],awnic:[105,1090],magure:[285,1090],magone:[390,1210],core42:[180,1280],cases:[265,1260],roadmap:[455,1090],
- dha:[1214,560],nabidh:[1120,735],eclaimlink:[1300,755],dha_pi:[1450,575],dha_hip:[1450,680],enaya:[1190,950],dubai_health:[1330,990],provider_acceptance:[1480,1000],insurer_tpa_networks:[1510,850],
- shjha:[1960,850],whi:[1770,360],eclaims:[1980,360],dubai_insurance:[1770,560],whi_network:[1980,560]
+ dha:[1214,560],nabidh:[1120,735],eclaimlink:[1300,755],dha_pi:[1450,575],dha_hip:[1450,680],enaya:[1190,950],dubai_health:[1330,990],provider_acceptance:[1480,1000],insurer_tpa_networks:[1510,850]
 };
 Object.entries(POS).forEach(([id,p])=>{if(N[id]){N[id].x=p[0];N[id].y=p[1];}});
 const regionalNodeIds=new Set(Object.values(coverage).flatMap(c=>c.entities));
