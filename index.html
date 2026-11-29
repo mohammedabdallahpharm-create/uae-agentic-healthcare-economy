@@ -263,6 +263,7 @@ abuZones.forEach(z=>{
  el("text",{x:z.cx,y:z.cy-z.r+35,"text-anchor":"middle","font-size":8.5,fill:"#c1d2cb"},svg,z.sub);
 });
 
+const dubaiZones=[{cx:1320,cy:790,r:155,title:"1 · REGULATION & DATA",sub:"DHA · NABIDH · eClaimLink",fill:"#174b46",stroke:"#63b8e8"},{cx:1640,cy:850,r:155,title:"2 · INSURANCE & SCHEMES",sub:"Permits · PI · ENAYA",fill:"#4a3d2a",stroke:"#f0c46c"},{cx:1480,cy:1130,r:155,title:"3 · PROVIDERS & NETWORKS",sub:"Provider evidence · payer networks",fill:"#3b3155",stroke:"#b9a0f5"}]; dubaiZones.forEach(z=>{el("circle",{cx:z.cx,cy:z.cy,r:z.r,fill:z.fill,stroke:z.stroke,"stroke-width":2,opacity:.22});el("text",{x:z.cx,y:z.cy-z.r+18,"text-anchor":"middle","font-size":9.5,"font-weight":750,"letter-spacing":.5,fill:z.stroke},svg,z.title);el("text",{x:z.cx,y:z.cy-z.r+34,"text-anchor":"middle","font-size":8,fill:"#c1d2cb"},svg,z.sub);});
 el("text",{x:1100,y:55,"text-anchor":"middle","font-size":16,"font-weight":750,"letter-spacing":2,fill:"#8fe0c6"},svg,"FEDERAL & CROSS-EMIRATE ACTORS");
 el("text",{x:1100,y:78,"text-anchor":"middle","font-size":10,fill:"#a5bdb4"},svg,"Shared national infrastructure · federal registers · cross-emirate schemes");
 // Positions retain a shared federal layer and cluster emirate-specific actors without assigning cross-emirate entities to a single jurisdiction.
@@ -270,7 +271,7 @@ const POS={
  mohap:[150,155],policy:[350,155],ai_office:[560,155],siemens:[760,155],cbu:[980,155],insurer_register:[1190,155],tpa_register:[1400,155],mohre:[1600,155],ehs:[1830,155],
  whi:[1510,360],eclaims:[1730,360],dubai_insurance:[1940,360],whi_network:[1730,560],
  doh:[130,500],m42:[360,500],adhds:[90,640],malaffi:[270,650],physicians:[180,790],seha:[440,650],doh_authorised:[510,760],shafafiya:[670,690],daman:[620,840],thiqa:[690,980],purehealth:[850,1010],payers:[900,760],tpas:[920,900],providers:[800,1080],adjudication:[570,930],daman_tpa:[610,1100],ossi:[140,1030],azure:[320,1020],awnic:[110,1140],magure:[260,1150],magone:[420,1210],core42:[180,1290],cases:[300,1290],roadmap:[440,1090],
- dha:[1374,560],nabidh:[1280,735],eclaimlink:[1460,755],dha_pi:[1610,575],dha_hip:[1610,680],enaya:[1350,950],dubai_health:[1490,990],provider_acceptance:[1640,1000],insurer_tpa_networks:[1670,850]
+ dha:[1240,740],nabidh:[1400,740],eclaimlink:[1320,880],dha_pi:[1560,800],dha_hip:[1720,800],enaya:[1640,960],dubai_health:[1350,1110],provider_acceptance:[1500,1200],insurer_tpa_networks:[1650,1100]
 };
 Object.entries(POS).forEach(([id,p])=>{if(N[id]){N[id].x=p[0];N[id].y=p[1];}});
 const regionalNodeIds=new Set(Object.values(coverage).flatMap(c=>c.entities));
