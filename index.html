@@ -32,7 +32,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1700px;margin:aut
 </div>
 <div class="layout">
  <main class="mapbox">
-  <svg id="map" viewBox="0 0 2200 1350" role="img" aria-label="Interactive regional map of the UAE agent-orchestrated healthcare economy"></svg>
+  <svg id="map" viewBox="0 0 2200 1550" role="img" aria-label="Interactive regional map of the UAE agent-orchestrated healthcare economy"></svg>
   <div class="map-controls" role="group" aria-label="Map zoom controls"><button id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out">−</button><span class="zoom-level" id="zoomLevel">100%</span><input id="zoomSlider" class="zoom-slider" type="range" min="25" max="350" step="5" value="100" aria-label="Map zoom level" title="Zoom 25%–350%"><button id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in">+</button><button id="zoomReset" type="button" aria-label="Reset zoom" title="Reset zoom">↺</button></div>
   <div class="map-note">Select nodes or lines for evidence · Drag empty map space to pan · Zoom 25%–350% · Regional groupings are not jurisdictional equivalence</div>
  </main>
@@ -243,8 +243,8 @@ function render(){svg.innerHTML="";const defs=el("defs",{});Object.entries(COLOR
 
 // Geographic clusters are visual groupings, not identical regulatory jurisdictions.
 const coverage={
- "ABU DHABI":{entities:["doh","m42","adhds","malaffi","ossi","azure","physicians","awnic","magure","magone","core42","cases","roadmap","doh_authorised","shafafiya","daman","thiqa","purehealth","payers","tpas","providers","adjudication","seha","daman_tpa"],edges:["e1","e2","e3","e4","e5","e6","e10","e11","e12","e13","e14","e15","e21","e33","e34","e35","e36","e37","e38","e39","e40","e41","e42","e43","e44","e45","e46","e47"],cx:450,cy:750,r:600},
- "DUBAI":{entities:["dha","nabidh","eclaimlink","dha_pi","dha_hip","enaya","dubai_health","provider_acceptance","insurer_tpa_networks"],edges:["e19","e20","e22","e23","e24","e27","e32"],cx:1480,cy:800,r:440}
+ "ABU DHABI":{entities:["doh","m42","adhds","malaffi","ossi","azure","physicians","awnic","magure","magone","core42","cases","roadmap","doh_authorised","shafafiya","daman","thiqa","purehealth","payers","tpas","providers","adjudication","seha","daman_tpa"],edges:["e1","e2","e3","e4","e5","e6","e10","e11","e12","e13","e14","e15","e21","e33","e34","e35","e36","e37","e38","e39","e40","e41","e42","e43","e44","e45","e46","e47"],cx:450,cy:890,r:600},
+ "DUBAI":{entities:["dha","nabidh","eclaimlink","dha_pi","dha_hip","enaya","dubai_health","provider_acceptance","insurer_tpa_networks"],edges:["e19","e20","e22","e23","e24","e27","e32"],cx:1480,cy:930,r:440}
 };
 const regions=Object.entries(coverage).map(([title,c])=>({...c,title,sub:c.entities.length+" mapped entities · "+c.edges.length+" mapped relationships"}));
 regions.forEach((r,i)=>{
