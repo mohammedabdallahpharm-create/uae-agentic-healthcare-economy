@@ -253,9 +253,9 @@ regions.forEach((r,i)=>{
  el("text",{x:r.cx,y:r.cy-r.r+64,"text-anchor":"middle","font-size":10,fill:"#a5bdb4"},svg,r.sub);
 });
 const abuZones=[
- {cx:260,cy:610,r:255,title:"1 · CLINICAL & POPULATION HEALTH",sub:"Regulation · clinical data · provider groups",fill:"#174b46",stroke:"#63b8e8"},
- {cx:650,cy:875,r:300,title:"2 · INSURANCE & CLAIMS",sub:"Financing · transaction exchange · claims rules",fill:"#4a3d2a",stroke:"#f0c46c"},
- {cx:255,cy:1090,r:260,title:"3 · AI & ORCHESTRATION",sub:"Clinical AI · agent platforms · case operations",fill:"#3b3155",stroke:"#b9a0f5"}
+ {cx:250,cy:610,r:230,title:"1 · CLINICAL & POPULATION HEALTH",sub:"Regulation · clinical data · provider groups",fill:"#174b46",stroke:"#63b8e8"},
+ {cx:720,cy:870,r:260,title:"2 · INSURANCE & CLAIMS",sub:"Financing · transaction exchange · claims rules",fill:"#4a3d2a",stroke:"#f0c46c"},
+ {cx:280,cy:1120,r:210,title:"3 · AI & ORCHESTRATION",sub:"Clinical AI · agent platforms · case operations",fill:"#3b3155",stroke:"#b9a0f5"}
 ];
 abuZones.forEach(z=>{
  el("circle",{cx:z.cx,cy:z.cy,r:z.r,fill:z.fill,stroke:z.stroke,"stroke-width":2,opacity:.22});
@@ -269,7 +269,7 @@ el("text",{x:1100,y:78,"text-anchor":"middle","font-size":10,fill:"#a5bdb4"},svg
 const POS={
  mohap:[150,155],policy:[350,155],ai_office:[560,155],siemens:[760,155],cbu:[980,155],insurer_register:[1190,155],tpa_register:[1400,155],mohre:[1600,155],ehs:[1830,155],
  whi:[1510,360],eclaims:[1730,360],dubai_insurance:[1940,360],whi_network:[1730,560],
- doh:[160,470],m42:[350,470],adhds:[105,610],malaffi:[285,635],physicians:[170,770],seha:[420,610],doh_authorised:[430,770],shafafiya:[650,700],daman:[470,810],thiqa:[480,940],purehealth:[690,1040],payers:[850,730],tpas:[850,875],providers:[780,1010],adjudication:[650,855],daman_tpa:[550,1090],ossi:[140,950],azure:[340,950],awnic:[105,1090],magure:[285,1090],magone:[390,1210],core42:[180,1280],cases:[265,1260],roadmap:[455,1090],
+ doh:[130,500],m42:[360,500],adhds:[90,640],malaffi:[270,650],physicians:[180,790],seha:[440,650],doh_authorised:[510,760],shafafiya:[670,690],daman:[620,840],thiqa:[690,980],purehealth:[850,1010],payers:[900,760],tpas:[920,900],providers:[800,1080],adjudication:[570,930],daman_tpa:[610,1100],ossi:[140,1030],azure:[320,1020],awnic:[110,1140],magure:[260,1150],magone:[420,1210],core42:[180,1290],cases:[300,1290],roadmap:[440,1090],
  dha:[1374,560],nabidh:[1280,735],eclaimlink:[1460,755],dha_pi:[1610,575],dha_hip:[1610,680],enaya:[1350,950],dubai_health:[1490,990],provider_acceptance:[1640,1000],insurer_tpa_networks:[1670,850]
 };
 Object.entries(POS).forEach(([id,p])=>{if(N[id]){N[id].x=p[0];N[id].y=p[1];}});
